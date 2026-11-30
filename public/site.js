@@ -29,6 +29,64 @@
     wrap.addEventListener('pointerleave', function () { track.style.removeProperty('--rx'); track.style.removeProperty('--ry'); });
   }
 
+  // Motion borrowed from the Nov 2026 demos. Reduced motion skips all of it; editing skips what rewrites editable text.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hero: steps light up in turn, Hire → Deploy → Pay → Comply, and the rail fills toward the lit one
+  var steps = track ? $$('.track__step', track) : [];
+  if (steps.length && !reduce) {
+    var si = 0;
+    var light = function () { steps.forEach(function (s, k) { s.classList.toggle('on', k === si); }); track.style.setProperty('--p', si / (steps.length - 1)); si = (si + 1) % steps.length; };
+    track.classList.add('live'); light(); setInterval(light, 2200);
+  }
+
+  // scroll: progress line under the header, statement words light up
+  var hdr = $('header.site'), prog;
+  if (hdr) { prog = document.createElement('span'); prog.className = 'prog'; prog.setAttribute('aria-hidden', 'true'); hdr.appendChild(prog); }
+  var stmt = $('.statement'), words = [];
+  if (stmt && !reduce && !editing) {
+    // one span per word; text nodes only, so inline tags inside the heading survive
+    (function split(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) return split(n);
+        if (n.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (t) {
+          if (!t) return;
+          if (/^\s+$/.test(t)) return frag.appendChild(document.createTextNode(t));
+          var w = document.createElement('span'); w.className = 'w'; w.textContent = t; frag.appendChild(w); words.push(w);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    })(stmt);
+    stmt.classList.add('words');
+  }
+  var ticking = false;
+  var onScroll = function () {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0);
+    if (words.length) {
+      var r = stmt.getBoundingClientRect(), p = (innerHeight * 0.85 - r.top) / (innerHeight * 0.5), n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+      words.forEach(function (w, k) { w.classList.toggle('on', k < n); });
+    }
+  };
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  // content rises in once as it scrolls into view; anything already on screen at load stays put
+  if (!reduce && !editing && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.replace('rv-pre', 'rv-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.blk, .offer, .prin > div, .ind__list li, .group__row, .ph, .founder, .post-card').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      var sibs = [].slice.call(el.parentNode.children);
+      el.style.setProperty('--d', (sibs.indexOf(el) % 4) * 80 + 'ms');
+      el.classList.add('rv-pre'); io.observe(el);
+    });
+  }
+
   // footer: cards tilt and catch a light under the pointer; wordmark letters lift near it
   if (!still) {
     $$('[data-tilt]').forEach(function (c) {
