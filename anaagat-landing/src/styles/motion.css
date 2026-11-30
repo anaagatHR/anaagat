@@ -1,0 +1,121 @@
+/* Hover and press feedback. Cards lift with "translate", so "transform" stays free for the
+   scroll reveals; buttons lean toward the cursor with "translate" too (magnetic.ts). */
+.btn,
+.icon-btn,
+.nav a,
+.check,
+.card,
+.card__icon {
+  transition:
+    transform 0.25s var(--ease-out),
+    translate 0.35s var(--ease-out),
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.btn .icon {
+  transition: transform 0.25s var(--ease-out);
+}
+.btn--primary:hover .icon {
+  transform: translateX(4px);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .cards .card:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--tint) 40%, var(--line));
+  }
+}
+
+/* The hero's opening. The boot script puts "intro" on <html> for the first visit of a session;
+   these parts wait hidden and reveals.ts plays them in, then removes the class. */
+.intro .scroll-hint,
+.intro .rail {
+  opacity: 0;
+}
+/* The headline and copy wait only on larger screens. On phones they are there from the first paint:
+   the copy is the largest thing on screen (LCP), and it should not depend on script. */
+@media (min-width: 769px) {
+  .intro .hero h1,
+  .intro .hero__sub,
+  .intro .hero .cta-row {
+    opacity: 0;
+  }
+}
+/* 0.10 s: the status badge types in, 18 ms a character. */
+.intro #status-badge {
+  animation: type 0.54s steps(30) 0.1s both;
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+/* 0.35 s: the point the scene will burst from breathes once. */
+.intro .hero__point {
+  animation: breathe 0.6s 0.35s ease-in-out;
+}
+@keyframes breathe {
+  50% {
+    scale: 1.4;
+  }
+}
+
+/* Trust chips as a marquee (marquee.ts adds is-running and three more copies of the chips). */
+.marquee.is-running {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee.is-running:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    /* Two of the four copies, plus half a gap. */
+    translate: calc(-50% - 4px) 0;
+  }
+}
+
+/* Theme switch: theme.ts wipes the new theme out from the toggle; the default cross-fade is off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Motion off: the footer toggle, or the system's reduced-motion setting (the boot script maps both
+   to data-motion). Nothing moves; state changes are instant. */
+[data-motion='off'] {
+  scroll-behavior: auto;
+}
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  /* 0s, not a token 0.01ms: with any duration at all, every style change still starts a transition. */
+  transition-duration: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+[data-motion='off'] .cards .card:hover {
+  translate: none;
+}
+[data-motion='off'] .btn:active,
+[data-motion='off'] .btn--primary:hover .icon {
+  transform: none;
+}
+/* The same without JavaScript, where nothing sets data-motion. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.js) {
+    scroll-behavior: auto;
+  }
+  html:not(.js) *,
+  html:not(.js) *::before,
+  html:not(.js) *::after {
+    transition-duration: 0s !important;
+  }
+}

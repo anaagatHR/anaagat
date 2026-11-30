@@ -1,0 +1,39 @@
+{
+  "name": "anaagat-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "playwright test --project=chromium",
+    "test:all": "playwright test",
+    "lhci": "lhci autorun",
+    "og": "node scripts/og-image.mjs"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/inter-tight": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/mukta": "5.3.0",
+    "@fontsource/tiro-devanagari-hindi": "5.3.0",
+    "gsap": "3.15.1",
+    "lenis": "1.3.29",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "@types/three": "0.187.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "6.4.6"
+  }
+}

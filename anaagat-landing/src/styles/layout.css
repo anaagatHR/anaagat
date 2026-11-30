@@ -1,0 +1,238 @@
+.container {
+  width: 100%;
+  max-width: calc(1240px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section__head {
+  display: grid;
+  gap: 16px;
+  max-width: 880px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--header-h);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.25s,
+    border-color 0.25s;
+}
+/* With JavaScript (nav.ts) the header is clear at the top of the page and solid once it scrolls. */
+.js .header:not(.is-scrolled) {
+  background: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* It steps aside while scrolling down, unless motion is off or something in it has focus. */
+[data-motion='on'] .header.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.header__in {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: var(--w-display) 1.0625rem/1.1 var(--font-display);
+  letter-spacing: var(--ls-h3);
+  color: var(--text);
+  text-decoration: none;
+}
+.wordmark__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  margin-inline: auto;
+}
+.nav a {
+  padding: 10px 12px;
+  border-radius: 999px;
+  font: 500 0.9375rem/1.2 var(--font-display);
+  color: var(--text-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* Two classes, so it beats .icon-btn's display in components.css. */
+.icon-btn.menu-btn {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .js .nav {
+    display: none;
+  }
+  .js .menu-btn {
+    display: inline-grid;
+  }
+  /* No JavaScript, no menu sheet: the links wrap onto a second row instead. */
+  html:not(.js) .header__in {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  html:not(.js) .nav {
+    order: 3;
+    width: 100%;
+    margin: 0 -12px;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 639px) {
+  .js .header__cta {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  /* Two-line wordmark so the toggles and the menu button still fit at 360px. */
+  .wordmark__text {
+    width: min-content;
+  }
+}
+
+/* Mobile menu sheet */
+.menu {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--gutter) 32px;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+.menu__top {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu__nav {
+  display: grid;
+  margin-top: 16px;
+}
+.menu__nav a {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font: var(--w-display) 2rem/1.15 var(--font-display);
+  letter-spacing: var(--ls-h2);
+  text-decoration: none;
+}
+.menu__cta {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.menu__cta .btn {
+  justify-content: center;
+}
+
+/* Footer */
+.footer {
+  padding-block: 56px 40px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.footer__in {
+  display: grid;
+  gap: 40px;
+}
+.footer__brand {
+  display: grid;
+  gap: 6px;
+}
+.footer__brand .wordmark {
+  margin-bottom: 10px;
+}
+.footer a {
+  text-decoration: none;
+}
+.footer a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.footer__nav {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.footer__nav a,
+.footer__base a,
+.footer__brand a {
+  display: inline-block;
+  padding-block: 9px;
+}
+.footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.motion-toggle {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+.motion-toggle:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+@media (min-width: 768px) {
+  .footer__in {
+    grid-template-columns: 2fr 1fr;
+  }
+  .footer__base {
+    grid-column: 1 / -1;
+  }
+}

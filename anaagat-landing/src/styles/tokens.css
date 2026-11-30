@@ -1,0 +1,152 @@
+/* Design tokens. Light is the base; dark overrides below. */
+:root {
+  color-scheme: light;
+
+  --bg: #f6f4ef;
+  --bg-2: #edeae2;
+  --surface: #ffffff;
+  --line: rgba(14, 20, 36, 0.1);
+  --text: #0e1424;
+  --text-2: #4a5366;
+  /* --muted fails AA as text on every background, so it is for dots and decoration only. */
+  --muted: #7a8292;
+  --field-line: rgba(14, 20, 36, 0.5);
+
+  --accent: #e8622a;
+  --accent-text: #b8441a; /* accent-coloured text: the darker ink in light mode */
+  --on-accent: #0a0f1c;
+
+  --hire: #b7791f;
+  --deploy: #0f8f84;
+  --pay: #4f5bd5;
+  --comply: #15803d;
+
+  --success: #22c55e;
+  --error: #ef4444;
+  --error-text: #b91c1c;
+
+  --shadow: 0 1px 2px rgba(14, 20, 36, 0.06), 0 8px 24px rgba(14, 20, 36, 0.06);
+
+  --font-display: 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --w-display: 600;
+  --w-ui: 600;
+  --ls-h1: -0.035em;
+  --ls-h2: -0.03em;
+  --ls-h3: -0.01em;
+  --ls-label: 0.08em;
+  --lh-h1: 0.95;
+  --lh-h2: 1.02;
+  --lh-h3: 1.25;
+  --lh-body: 1.6;
+  --fs-label: 0.75rem;
+
+  --gutter: 20px;
+  --section: clamp(80px, 12vw, 160px);
+  --header-h: 72px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0f1c;
+  --bg-2: #101829;
+  --surface: #141c2e;
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #eef1f6;
+  --text-2: #a7b0c0;
+  --muted: #6b7588;
+  --field-line: rgba(255, 255, 255, 0.4);
+  --accent-text: #e8622a;
+  --hire: #f2b33d;
+  --deploy: #2ec4b6;
+  --pay: #7c8cff;
+  --comply: #4ade80;
+  --error-text: #ef4444;
+  --shadow: none;
+}
+
+/* Without JavaScript nothing sets data-theme, so follow the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0a0f1c;
+    --bg-2: #101829;
+    --surface: #141c2e;
+    --line: rgba(255, 255, 255, 0.1);
+    --text: #eef1f6;
+    --text-2: #a7b0c0;
+    --muted: #6b7588;
+    --field-line: rgba(255, 255, 255, 0.4);
+    --accent-text: #e8622a;
+    --hire: #f2b33d;
+    --deploy: #2ec4b6;
+    --pay: #7c8cff;
+    --comply: #4ade80;
+    --error-text: #ef4444;
+    --shadow: none;
+  }
+}
+
+/* Hindi: Devanagari faces, no negative tracking, a little more line height. */
+:root:lang(hi) {
+  --font-display: 'Mukta', 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
+  --font-body: 'Mukta', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-serif: 'Tiro Devanagari Hindi', 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Mukta', ui-monospace, monospace;
+  --w-display: 700;
+  --w-ui: 500;
+  --ls-h1: 0;
+  --ls-h2: 0;
+  --ls-h3: 0;
+  --ls-label: 0;
+  --lh-h1: 1.05;
+  --lh-h2: 1.12;
+  --lh-h3: 1.35;
+  --lh-body: 1.7;
+  --fs-label: 0.875rem;
+}
+
+[data-tint='hire'] {
+  --tint: var(--hire);
+}
+[data-tint='deploy'] {
+  --tint: var(--deploy);
+}
+[data-tint='pay'] {
+  --tint: var(--pay);
+}
+[data-tint='comply'] {
+  --tint: var(--comply);
+}
+
+/* Metric-matched system fallbacks, so the swap to the web fonts does not shift layout. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.06%;
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial');
+  size-adjust: 98%;
+  ascent-override: 98.85%;
+  descent-override: 24.64%;
+  line-gap-override: 0%;
+}

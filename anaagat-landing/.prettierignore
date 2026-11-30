@@ -1,0 +1,7 @@
+dist
+package-lock.json
+.impeccable
+test-results
+playwright-report
+.lighthouseci
+checkpoints

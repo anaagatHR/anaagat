@@ -1,0 +1,887 @@
+/* Hero */
+.hero {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: 56px 112px;
+  text-align: center;
+  overflow: clip;
+}
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 55% at 50% 50%,
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 70%
+  );
+}
+/* The point the particle scene later bursts from. */
+.hero__point {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 35%, transparent 72%);
+  box-shadow: 0 0 28px 8px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: opacity 0.2s;
+}
+/* The WebGL canvas (Hero.ts) fades in exactly over the point, which then steps back. */
+.hero__gl {
+  position: absolute;
+  inset: 0;
+}
+.hero__gl canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.hero__stage.is-live .hero__point {
+  opacity: 0;
+}
+/* Poster: the constellation as a still (drawn at build time, poster.svg.ts). It stands in whenever
+   the scroll story is not running (no JavaScript, motion off, no WebGL, a device that can't keep
+   up), and, with the "poster" class, while a slow scene is still on its way. */
+.hero__poster {
+  --show: 0.55;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  color: var(--text);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+[data-theme='dark'] .hero__poster {
+  --show: 0.9;
+  color: color-mix(in srgb, var(--accent) 35%, #fff);
+}
+html:not(.has-story) .hero__poster,
+.poster .hero__poster {
+  opacity: var(--show);
+  visibility: visible;
+}
+html:not(.has-story) .hero__point,
+.poster .hero__point {
+  opacity: 0;
+}
+.poster__dots {
+  stroke-width: 0.022;
+  opacity: 0.6;
+}
+.poster__leads {
+  stroke-width: 0.04;
+}
+.poster__lines {
+  stroke-width: 0.01;
+  opacity: 0.35;
+}
+/* Wide constellation on landscape screens, tall on portrait ones, like the live scene. */
+.poster__p {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .poster__l {
+    display: none;
+  }
+  .poster__p {
+    display: inline;
+  }
+}
+.hero__copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.hero__eyebrow {
+  margin-top: 28px;
+}
+.hero h1 {
+  max-width: 9.5em;
+  margin-top: 16px;
+}
+.hero h1 .accent-phrase {
+  display: block;
+}
+.hero__sub {
+  max-width: 58ch;
+  margin-top: 24px;
+  color: var(--text-2);
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: var(--fade, 1); /* story.ts fades it as the page starts to scroll */
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(var(--text-2), transparent);
+}
+
+/* How it works: the four chapters, stacked. The scroll story later reuses this same markup. */
+.chapters {
+  display: grid;
+  gap: clamp(56px, 9vw, 128px);
+  margin-top: clamp(32px, 5vw, 56px);
+  list-style: none;
+}
+.chapter {
+  display: grid;
+  align-items: center;
+  gap: 32px;
+}
+@media (min-width: 900px) {
+  .chapter {
+    grid-template-columns: 5fr 6fr;
+    gap: 72px;
+  }
+  .chapter:nth-child(even) .chapter__copy {
+    order: 2;
+  }
+}
+.chapter__no {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.chapter__no::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--tint);
+}
+.chapter h3 {
+  margin-top: 16px;
+  font-size: clamp(1.75rem, calc(2.2vw + 0.75rem), 2.75rem);
+  line-height: calc(var(--lh-h2) + 0.04);
+  letter-spacing: var(--ls-h2);
+}
+.chapter__copy > p:not(.label) {
+  margin-top: 16px;
+  color: var(--text-2);
+}
+.chapter .chips {
+  margin-top: 24px;
+}
+.chapter .chip {
+  --tint: inherit;
+}
+.chapter__fig {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      120% 90% at 50% 110%,
+      color-mix(in srgb, var(--tint) 12%, transparent),
+      transparent 62%
+    ),
+    var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.fig {
+  width: 100%;
+  height: 100%;
+}
+.fig__dim {
+  fill: color-mix(in srgb, var(--text) 13%, transparent);
+}
+.fig__on {
+  fill: var(--tint);
+}
+.fig__stroke {
+  fill: none;
+  stroke: var(--tint);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig__row rect {
+  fill: color-mix(in srgb, var(--text) 4%, transparent);
+  stroke: color-mix(in srgb, var(--text) 14%, transparent);
+}
+.fig__row circle {
+  fill: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.fig__row path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 22%, transparent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.fig__row--on rect {
+  fill: color-mix(in srgb, var(--tint) 10%, transparent);
+  stroke: var(--tint);
+}
+.fig__row--on circle {
+  fill: var(--tint);
+}
+.fig__orbit {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 26%, transparent);
+  stroke-dasharray: 3 7;
+}
+.fig__shield {
+  fill: color-mix(in srgb, var(--tint) 12%, var(--surface));
+  stroke: var(--tint);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.fig__dots circle {
+  fill: var(--tint);
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 16px;
+  width: 100%;
+  padding: 24px;
+  list-style: none;
+}
+.sites li {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.sites .icon {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.3;
+  color: var(--tint);
+}
+@media (min-width: 560px) {
+  .sites {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  /* A gentle arc, like the four clusters in the scroll story. */
+  .sites li:nth-child(2),
+  .sites li:nth-child(3) {
+    translate: 0 -22px;
+  }
+}
+
+.outro {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  margin-top: clamp(72px, 10vw, 144px);
+  text-align: center;
+}
+.outro__line {
+  max-width: none;
+  font: var(--w-display) clamp(2.25rem, calc(4.6vw + 0.5rem), 4.75rem) / var(--lh-h1)
+    var(--font-display);
+  letter-spacing: var(--ls-h1);
+  text-wrap: balance;
+}
+
+/* Scroll story. The boot script (vite.config.ts) puts "has-story" on <html> before first paint when
+   the hero will pin. The track is one screen plus the pin length; the pin sticks while the track
+   scrolls by, and the hero and the chapters lie over each other inside it. story.ts moves them with
+   the scroll. Without the class, hero and chapters are the ordinary stacked sections above. */
+.story {
+  position: relative;
+}
+.story__mark,
+.rail {
+  display: none;
+}
+.has-story .story {
+  --len: 400vh;
+  height: calc(100svh + var(--len));
+  /* Up under the sticky header, which is clear at the top of the page. */
+  margin-top: calc(-1 * var(--header-h));
+}
+/* Landing spots for the rail links: the scroll position where each chapter holds. */
+.has-story .story__mark {
+  display: block;
+  position: absolute;
+  top: calc(var(--at) * var(--len) + var(--header-h) + 16px);
+}
+.has-story .story__pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  overflow: clip;
+}
+.has-story .story__pin > section {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+.has-story .hero {
+  padding-block: calc(var(--header-h) + 32px) 96px;
+}
+.has-story .hero__copy {
+  will-change: opacity, transform;
+}
+/* The constellation (live or poster) sits behind the copy: a soft halo in the page colour keeps
+   small text readable. */
+.hero__sub,
+.hero__eyebrow {
+  text-shadow:
+    0 0 10px var(--bg),
+    0 0 4px var(--bg);
+}
+.has-story .how {
+  padding: 0;
+  pointer-events: none;
+}
+.has-story .how > .container {
+  display: grid;
+  height: 100%;
+}
+.has-story .how > .container > * {
+  grid-area: 1 / 1;
+}
+/* The rail names the steps here, so the section label is for screen readers only. */
+.has-story #how-h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.has-story .chapters {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.has-story .chapter {
+  grid-area: 1 / 1;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 0;
+}
+.has-story .chapter .chapter__copy {
+  order: 0;
+  width: min(100%, 420px);
+  /* Keeps clear of the rail on screens where the container reaches the left edge. */
+  margin-left: clamp(0px, calc(820px - 50vw), 130px);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.has-story .chapter[data-side='right'] .chapter__copy {
+  justify-self: end;
+  margin-left: 0;
+}
+/* The canvas draws the figures now; only their text stays, pinned to the shapes by anchors.ts. */
+.has-story .chapter__fig {
+  display: contents;
+}
+.has-story .fig,
+.has-story .sites .icon {
+  display: none;
+}
+.has-story [data-anchor] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+.has-story [data-anchor] > li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+.has-story .sites li {
+  display: block;
+  opacity: 0;
+}
+/* Comply: each statute is dim until its turn, then takes the tint. */
+.has-story [data-anchor='orbit'] > .chip {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  opacity: 0.4;
+  transition:
+    opacity 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.has-story [data-anchor='orbit'] > .chip.is-lit {
+  border-color: var(--tint);
+  color: var(--text);
+  opacity: 1;
+}
+.has-story .outro {
+  place-self: center;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+}
+
+/* Progress rail: four labelled ticks. The current one is longer and takes its chapter's tint. */
+.has-story .rail {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.rail ol {
+  display: grid;
+  list-style: none;
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 8px;
+  font: 500 var(--fs-label) / 1 var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-2);
+}
+/* The tick is always 32px wide and drawn at half length until current, so growing it moves nothing. */
+.rail a::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.45;
+  transform: scaleX(0.5);
+  transform-origin: right;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.3s;
+}
+.rail a:hover,
+.rail a[aria-current] {
+  color: var(--text);
+}
+.rail a[aria-current]::before {
+  background: var(--tint);
+  opacity: 1;
+  transform: none;
+}
+
+/* Stacked story: the shape in the top of the screen, the copy in a card at the bottom, the rail
+   along the top. The same query is in Hero.ts (STACKED). */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .has-story .story {
+    --len: 260vh;
+  }
+  .has-story .chapter {
+    align-items: end;
+    padding-bottom: 16px;
+  }
+  .has-story .chapter .chapter__copy,
+  .has-story .chapter[data-side='right'] .chapter__copy {
+    justify-self: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .has-story .chapter h3 {
+    margin-top: 10px;
+    font-size: 1.5rem;
+  }
+  .has-story .chapter .chips {
+    margin-top: 16px;
+  }
+  .has-story .rail {
+    left: 0;
+    right: 0;
+    top: calc(var(--header-h) + 4px);
+    translate: none;
+  }
+  .rail ol {
+    grid-auto-flow: column;
+    justify-content: center;
+  }
+  .rail a {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  /* Labels only: the numbers don't fit four across. */
+  .rail a > [aria-hidden] {
+    display: none;
+  }
+  .rail a::before {
+    width: 100%;
+    transform: none;
+  }
+}
+
+/* Trust strip */
+.trust {
+  padding-block: 36px;
+  border-block: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow: clip; /* the marquee runs wider than the page */
+}
+.marquee {
+  justify-content: center;
+}
+.stats {
+  margin-bottom: 36px;
+}
+.stats__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+.stat dd {
+  font: var(--w-display) clamp(2.5rem, 5vw, 4rem) / 1 var(--font-display);
+  letter-spacing: var(--ls-h1);
+}
+.stat dt {
+  color: var(--text-2);
+}
+
+/* Services */
+@media (min-width: 640px) {
+  .cards--services {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .cards--services > li {
+    grid-column: span 3;
+  }
+  .cards--services > li:last-child {
+    grid-column: span 6;
+  }
+  .cards--industries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .cards--services > li:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+  .cards--industries {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Industries: the icon is quiet until the card is hovered or focused. */
+.cards--industries .card__icon {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text-2);
+}
+.cards--industries .card:hover .card__icon {
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  color: var(--tint);
+}
+
+/* One partner: four plates that later compress into one slab. */
+.one {
+  background: var(--bg-2);
+  overflow: clip;
+}
+.one__in {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .one__in {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+.one__copy {
+  display: grid;
+  gap: 16px;
+}
+.points {
+  display: grid;
+  margin-top: 16px;
+  list-style: none;
+}
+.points li {
+  position: relative;
+  max-width: 52ch;
+  padding: 18px 0 18px 32px;
+  border-top: 1px solid var(--line);
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: calc(18px + 0.8em - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.stack {
+  --plate: clamp(160px, 44vw, 230px);
+  --gap: clamp(40px, 11vw, 58px);
+  display: grid;
+  place-items: center;
+  height: calc(var(--plate) * 1.9);
+  perspective: 1400px;
+}
+.stack__in {
+  position: relative;
+  width: var(--plate);
+  height: var(--plate);
+  transform: rotateX(55deg) rotateZ(-35deg);
+  transform-style: preserve-3d;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--tint) 65%, transparent);
+  border-radius: 20px;
+  background: color-mix(
+    in srgb,
+    var(--tint) 16%,
+    color-mix(in srgb, var(--surface) 78%, transparent)
+  );
+  /* --k is 1 at rest; stack.ts scrubs it toward 0 so the plates close up into one slab. */
+  transform: translateZ(calc((var(--i) - 1.5) * var(--gap) * var(--k, 1)));
+  font: 500 var(--fs-label) / 1 var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text);
+}
+/* The slab's own label, on top: the company name, shown once the plates have closed. */
+.plate--slab {
+  border-color: transparent;
+  background: none;
+  opacity: 0;
+}
+
+/* Compliance */
+.compliance__in {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 900px) {
+  .compliance__in {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+}
+.compliance__note {
+  color: var(--text-2);
+}
+.acts {
+  border-top: 1px solid var(--line);
+}
+.act {
+  display: grid;
+  gap: 6px 16px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 560px) {
+  .act {
+    grid-template-columns: 96px 1fr;
+    align-items: baseline;
+  }
+}
+.act dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.8125rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.act dt::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--tint);
+}
+.act dd {
+  max-width: 60ch;
+  color: var(--text-2);
+}
+
+/* Quote */
+.quote {
+  background: var(--bg-2);
+}
+.quote__in {
+  display: grid;
+  gap: 8px;
+}
+.quote h2 .accent-phrase {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .quote__in {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+    gap: 64px;
+  }
+  .quote .section__head {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+}
+
+/* Contact */
+.contact__grid {
+  display: grid;
+  margin-top: clamp(32px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.contact__grid li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+  padding: 28px 24px 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact__grid .icon {
+  margin-bottom: 8px;
+  color: var(--accent-text);
+}
+.contact__grid h3 + a,
+.contact__grid h3 + p {
+  font: var(--w-display) 1.25rem/1.3 var(--font-display);
+  letter-spacing: var(--ls-h3);
+  color: var(--text);
+}
+.contact__grid a {
+  display: inline-block;
+  padding-block: 6px;
+  text-decoration: none;
+}
+.contact__grid a:hover {
+  text-decoration: underline;
+}
+.contact__grid address {
+  color: var(--text-2);
+}
+.contact__grid address + a {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.status::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.status.is-open::before {
+  background: var(--success);
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 0.9375em;
+}
+@media (min-width: 640px) {
+  .contact__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .contact__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Privacy page */
+.prose {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+.prose h1 {
+  font-size: clamp(2.25rem, calc(3.6vw + 0.75rem), 3.75rem);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+.prose h2 {
+  margin-top: 24px;
+  font-size: 1.375rem;
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+.prose p {
+  color: var(--text-2);
+}
+.prose .cta-row {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 12px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+}
+.back .icon {
+  rotate: 180deg;
+}

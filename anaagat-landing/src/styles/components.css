@@ -1,0 +1,456 @@
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding-inline: 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: var(--w-ui) 0.9375rem/1 var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn--secondary {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+.btn--secondary:hover {
+  background: var(--surface);
+}
+.btn--sm {
+  height: 44px;
+  padding-inline: 18px;
+  font-size: 0.875rem;
+}
+.btn--sm .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* The dot the hero's last point flies into (story.ts adds is-lit when it lands). */
+.btn__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.btn.is-lit .btn__dot {
+  animation: lit 0.9s var(--ease-out);
+}
+@keyframes lit {
+  from {
+    scale: 1.8;
+    box-shadow: 0 0 0 0 var(--on-accent);
+  }
+  to {
+    scale: 1;
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--surface);
+}
+[data-theme='dark'] .icon--sun,
+[data-theme='light'] .icon--moon {
+  display: none;
+}
+
+/* Language toggle: two 44px targets, the chosen one filled. */
+.lang {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.lang button {
+  width: 44px;
+  height: 42px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  background-clip: content-box;
+  color: var(--text-2);
+  font: 500 0.8125rem/1 var(--font-display);
+  cursor: pointer;
+}
+.lang button[aria-pressed='true'] {
+  background-color: var(--text);
+  color: var(--bg);
+}
+/* System Devanagari here on purpose: the 100 KB Hindi web font should not load on English pages for two letters. */
+.lang button[lang='hi'] {
+  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  font-size: 0.9375rem;
+}
+
+/* Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 calc(var(--fs-label) - 0.0625rem) / 1.3 var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.chip::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--tint, var(--muted));
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font: 500 var(--fs-label) / 1.3 var(--font-mono);
+  color: var(--text-2);
+}
+.badge__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+/* Direct children only: the quote form is a card too, and styles its own paragraphs. */
+.card > p {
+  color: var(--text-2);
+  font-size: 0.9375em;
+}
+/* A faint spotlight follows the cursor over a card; magnetic.ts feeds --sx and --sy. */
+@media (hover: hover) {
+  .cards .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--sx, 50%) var(--sy, 0%),
+      color-mix(in srgb, var(--tint) 16%, transparent),
+      transparent 70%
+    );
+    transition: opacity 0.3s;
+  }
+  .cards .card:hover::after {
+    opacity: 1;
+  }
+}
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  color: var(--tint);
+}
+.card__tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-block: 12px 0;
+  min-height: 44px;
+  font: var(--w-ui) 0.9375rem/1 var(--font-display);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.card__link:hover {
+  text-decoration: underline;
+}
+.card__link .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Form */
+.form {
+  gap: 0;
+  padding: clamp(20px, 4vw, 40px);
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+}
+.form__step {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.form__step > legend {
+  margin-bottom: 20px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.field > legend {
+  margin-bottom: 8px;
+}
+.field-row {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.field__label {
+  font: 500 0.875rem/1.3 var(--font-body);
+  color: var(--text);
+}
+.field__hint {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.req {
+  color: var(--error-text);
+}
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.check:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.check:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.check--consent {
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.check--consent:has(input:checked) {
+  background: none;
+}
+.check--consent input {
+  margin-top: 2px;
+}
+/* Honeypot: off-screen, not display:none, so simple bots still fill it. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form__privacy {
+  margin-bottom: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.form__privacy a {
+  color: var(--accent-text);
+}
+.form__nav,
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.form__progress {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.form__bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.form__bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0.333));
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.form__step h3:focus-visible {
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.field__error {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--error-text);
+}
+input[aria-invalid='true'],
+.is-invalid .check:not(.check--consent) {
+  border-color: var(--error);
+}
+.form__summary,
+.form__failure {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--error);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+}
+.form__summary:empty {
+  display: none;
+}
+.form__summary ul {
+  padding-left: 20px;
+}
+.form__summary a {
+  color: var(--error-text);
+}
+.form__failure strong {
+  color: var(--error-text);
+}
+.form__failure .form__actions {
+  margin-top: 8px;
+}
+.form__done {
+  display: grid;
+  gap: 16px;
+}
+.form__done h3 {
+  font-size: clamp(1.5rem, calc(1.6vw + 1rem), 2rem);
+  line-height: 1.15;
+}
+.form__done h3::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 14px;
+  margin: 0 0 20px 6px;
+  border: solid var(--success);
+  border-width: 0 0 4px 4px;
+  rotate: -45deg;
+}
+.form__done p {
+  color: var(--text-2);
+}
+
+/* Live open status: the text says it, the dot repeats it. */
+.badge.is-open .badge__dot {
+  background: var(--success);
+}

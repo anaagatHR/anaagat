@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en" data-page="home">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--boot-->
+    <title data-i18n="meta.title"></title>
+    <meta name="description" data-i18n-attr="content:meta.description" />
+    <link rel="canonical" href="{{site.url}}/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{site.name}}" />
+    <meta property="og:url" content="{{site.url}}/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" data-i18n-attr="content:meta.title" />
+    <meta property="og:description" data-i18n-attr="content:meta.description" />
+    <meta property="og:image" content="{{site.url}}/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2"
+    />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <!--jsonld-->
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip"></a>
+
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24">
+        <path d="M8 16 16 8M9 8h7v7" />
+      </symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+        <path
+          class="solid"
+          d="M9.6 7.8c-.5 0-1.1.6-1.1 1.6 0 3 3.1 6.1 6.1 6.1 1 0 1.6-.6 1.6-1.1v-.9l-2-.9-.9 1c-1.2-.5-2.5-1.8-3-3l1-.9-.9-2z"
+        />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3" />
+        <path
+          d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4c2 .9 3.5 3 3.5 5.6"
+        />
+      </symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24">
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M10 4V2.5h4V4" />
+        <circle cx="12" cy="11" r="2.4" />
+        <path d="M8.5 17.5c0-1.9 1.6-3.2 3.5-3.2s3.5 1.3 3.5 3.2" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z" />
+        <circle cx="12" cy="10.500" r="2.3" />
+      </symbol>
+      <symbol id="i-rupee" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8.5 7.500h7M8.5 10.500h7M8.5 7.500h2a3 3 0 0 1 0 6h-2l4.500 4" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v5c0 4.500-3 8.500-7 10-4-1.500-7-5.500-7-10V6z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24">
+        <path d="M3 21V4h3v8l5-3v3l5-3v3l5-3v12z" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M2 6.500h11v9.500H2zM13 10h4l3 3v3h-7z" />
+        <circle cx="6.500" cy="17.500" r="1.800" />
+        <circle cx="16.500" cy="17.500" r="1.800" />
+      </symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M12 8v8M8 12h8" />
+      </symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24">
+        <path d="M5 5h14v10H5zM2 19h20M4 15l-2 4M20 15l2 4" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"
+        />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+    </svg>
+
+    <header class="header" id="top">
+      <div class="container header__in">
+        <a class="wordmark" href="#top">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          <span class="wordmark__text" data-i18n="brand.name"></span>
+        </a>
+        <nav class="nav" data-i18n-attr="aria-label:nav.label">
+          <a href="#services" data-i18n="nav.services"></a>
+          <a href="#how" data-i18n="nav.how"></a>
+          <a href="#industries" data-i18n="nav.industries"></a>
+          <a href="#compliance" data-i18n="nav.compliance"></a>
+          <a href="#contact" data-i18n="nav.contact"></a>
+        </nav>
+        <div class="header__tools">
+          <div class="lang js-only" role="group" data-i18n-attr="aria-label:lang.label">
+            <button
+              type="button"
+              data-lang="en"
+              lang="en"
+              aria-pressed="true"
+              aria-label="EN (English)"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-lang="hi"
+              lang="hi"
+              aria-pressed="false"
+              aria-label="हि (हिंदी)"
+            >
+              हि
+            </button>
+          </div>
+          <button
+            type="button"
+            class="icon-btn js-only"
+            id="theme-toggle"
+            aria-pressed="false"
+            data-i18n-attr="aria-label:theme.label"
+          >
+            <svg class="icon icon--sun" aria-hidden="true">
+              <use href="#i-sun" />
+            </svg>
+            <svg class="icon icon--moon" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg>
+          </button>
+          <a class="btn btn--primary btn--sm header__cta" href="#quote">
+            <span data-i18n="cta.quote"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <button
+            type="button"
+            class="icon-btn js-only menu-btn"
+            id="menu-open"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="menu"
+            data-i18n-attr="aria-label:nav.menu"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="menu" id="menu" data-lenis-prevent data-i18n-attr="aria-label:nav.menu">
+      <div class="menu__top">
+        <span class="wordmark">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          <span data-i18n="brand.name"></span>
+        </span>
+        <button type="button" class="icon-btn" data-close data-i18n-attr="aria-label:nav.close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <nav class="menu__nav" data-i18n-attr="aria-label:nav.menu">
+        <a href="#services" data-i18n="nav.services"></a>
+        <a href="#how" data-i18n="nav.how"></a>
+        <a href="#industries" data-i18n="nav.industries"></a>
+        <a href="#compliance" data-i18n="nav.compliance"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
+      </nav>
+      <div class="menu__cta">
+        <a class="btn btn--primary" href="#quote">
+          <span data-i18n="cta.quote"></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+        <a class="btn btn--secondary" href="tel:{{site.phoneE164}}">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+          <span data-i18n="cta.call"></span>
+          <span>{{site.phoneDisplay}}</span>
+        </a>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <!-- With the scroll story on (html.has-story) this wrapper is a tall track, the pin sticks for its
+           length, and the hero and the chapters lie over each other. Otherwise both are plain blocks. -->
+      <div class="story" id="story">
+        <span class="story__mark" id="step-1" style="--at: 0.25"></span>
+        <span class="story__mark" id="step-2" style="--at: 0.45"></span>
+        <span class="story__mark" id="step-3" style="--at: 0.65"></span>
+        <span class="story__mark" id="step-4" style="--at: 0.85"></span>
+        <div class="story__pin">
+          <section class="hero" id="hero" aria-labelledby="hero-h1">
+            <div class="hero__stage" aria-hidden="true">
+              <!--poster-->
+              <div class="hero__gl"></div>
+              <span class="hero__point"></span>
+            </div>
+            <div class="container hero__copy">
+              <p class="badge">
+                <span class="badge__dot" aria-hidden="true"></span>
+                <span id="status-badge" data-i18n="hero.badge"></span>
+              </p>
+              <p class="label hero__eyebrow" data-i18n="hero.eyebrow"></p>
+              <h1 id="hero-h1">
+                <span data-i18n="hero.h1"></span>
+                <em class="accent-phrase" data-i18n="hero.h1Accent"></em>
+              </h1>
+              <p class="hero__sub" data-i18n="hero.sub"></p>
+              <div class="cta-row">
+                <a class="btn btn--primary" href="#quote">
+                  <span data-i18n="cta.quote"></span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <a
+                  class="btn btn--secondary"
+                  href="{{site.whatsapp}}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-wa" /></svg>
+                  <span data-i18n="cta.whatsapp"></span>
+                </a>
+              </div>
+            </div>
+            <a class="scroll-hint label" href="#how" data-i18n="hero.scroll"></a>
+          </section>
+
+          <section class="how section" id="how" aria-labelledby="how-h">
+            <div class="container">
+              <h2 class="label" id="how-h" data-i18n="how.title"></h2>
+              <ol class="chapters">
+                <li class="chapter" data-tint="hire">
+                  <div class="chapter__copy">
+                    <p class="chapter__no label">
+                      <span aria-hidden="true">01</span>
+                      <span data-i18n="ch1.label"></span>
+                    </p>
+                    <h3 data-i18n="ch1.head"></h3>
+                    <p data-i18n="ch1.text"></p>
+                    <ul class="chips">
+                      <li class="chip" data-i18n="ch1.c1"></li>
+                      <li class="chip" data-i18n="ch1.c2"></li>
+                      <li class="chip" data-i18n="ch1.c3"></li>
+                      <li class="chip" data-i18n="ch1.c4"></li>
+                    </ul>
+                  </div>
+                  <div class="chapter__fig" aria-hidden="true">
+                    <svg class="fig" viewBox="0 0 480 320">
+                      <defs>
+                        <symbol id="s-person" viewBox="0 0 68 68">
+                          <circle cx="34" cy="21" r="9" />
+                          <path d="M16 55c0-11 8-19 18-19s18 8 18 19z" />
+                        </symbol>
+                        <pattern id="p-people" width="68" height="68" patternUnits="userSpaceOnUse">
+                          <use href="#s-person" width="68" height="68" class="fig__dim" />
+                        </pattern>
+                      </defs>
+                      <rect x="36" y="24" width="408" height="272" fill="url(#p-people)" />
+                      <g class="fig__on">
+                        <use href="#s-person" x="104" y="24" width="68" height="68" />
+                        <use href="#s-person" x="308" y="24" width="68" height="68" />
+                        <use href="#s-person" x="172" y="92" width="68" height="68" />
+                        <use href="#s-person" x="36" y="160" width="68" height="68" />
+                        <use href="#s-person" x="240" y="160" width="68" height="68" />
+                        <use href="#s-person" x="376" y="228" width="68" height="68" />
+                      </g>
+                    </svg>
+                  </div>
+                </li>
+
+                <li class="chapter" data-tint="deploy">
+                  <div class="chapter__copy">
+                    <p class="chapter__no label">
+                      <span aria-hidden="true">02</span>
+                      <span data-i18n="ch2.label"></span>
+                    </p>
+                    <h3 data-i18n="ch2.head"></h3>
+                    <p data-i18n="ch2.text"></p>
+                  </div>
+                  <div class="chapter__fig">
+                    <ul class="sites" data-anchor="sites">
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-factory" />
+                        </svg>
+                        <span class="label" data-i18n="ind1.title"></span>
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-truck" />
+                        </svg>
+                        <span class="label" data-i18n="ind2.title"></span>
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-cross" />
+                        </svg>
+                        <span class="label" data-i18n="ind3.title"></span>
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-laptop" />
+                        </svg>
+                        <span class="label" data-i18n="ind4.title"></span>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+
+                <li class="chapter" data-tint="pay" data-side="right">
+                  <div class="chapter__copy">
+                    <p class="chapter__no label">
+                      <span aria-hidden="true">03</span>
+                      <span data-i18n="ch3.label"></span>
+                    </p>
+                    <h3 data-i18n="ch3.head"></h3>
+                    <p data-i18n="ch3.text"></p>
+                    <ul class="chips">
+                      <li class="chip" data-i18n="ch3.c1"></li>
+                      <li class="chip" data-i18n="ch3.c2"></li>
+                      <li class="chip" data-i18n="ch3.c3"></li>
+                      <li class="chip" data-i18n="ch3.c4"></li>
+                    </ul>
+                  </div>
+                  <div class="chapter__fig" aria-hidden="true">
+                    <svg class="fig" viewBox="0 0 480 320">
+                      <path
+                        class="fig__stroke"
+                        stroke-width="13"
+                        d="M72 78h96M72 118h96M72 78h28a40 40 0 0 1 0 80H72l74 84"
+                      />
+                      <g class="fig__row fig__row--on">
+                        <rect x="224" y="70" width="208" height="48" rx="10" />
+                        <circle cx="250" cy="94" r="8" />
+                        <path d="M270 94h70M384 94h26" />
+                      </g>
+                      <g class="fig__row">
+                        <rect x="224" y="136" width="208" height="48" rx="10" />
+                        <circle cx="250" cy="160" r="8" />
+                        <path d="M270 160h52M384 160h26" />
+                      </g>
+                      <g class="fig__row">
+                        <rect x="224" y="202" width="208" height="48" rx="10" />
+                        <circle cx="250" cy="226" r="8" />
+                        <path d="M270 226h84M384 226h26" />
+                      </g>
+                    </svg>
+                  </div>
+                </li>
+
+                <li class="chapter" data-tint="comply">
+                  <div class="chapter__copy">
+                    <p class="chapter__no label">
+                      <span aria-hidden="true">04</span>
+                      <span data-i18n="ch4.label"></span>
+                    </p>
+                    <h3 data-i18n="ch4.head"></h3>
+                    <p data-i18n="ch4.text"></p>
+                    <ul class="chips" data-anchor="orbit">
+                      <li class="chip">PF</li>
+                      <li class="chip">ESIC</li>
+                      <li class="chip">PT</li>
+                      <li class="chip">LWF</li>
+                      <li class="chip">CLRA</li>
+                    </ul>
+                  </div>
+                  <div class="chapter__fig" aria-hidden="true">
+                    <svg class="fig" viewBox="0 0 480 320">
+                      <ellipse class="fig__orbit" cx="240" cy="164" rx="196" ry="72" />
+                      <path
+                        class="fig__shield"
+                        d="M240 44l84 34v64c0 58-36 104-84 124-48-20-84-66-84-124V78z"
+                      />
+                      <path class="fig__stroke" stroke-width="13" d="M204 156l26 26 50-56" />
+                      <g class="fig__dots">
+                        <circle cx="52" cy="144" r="7" />
+                        <circle cx="124" cy="222" r="7" />
+                        <circle cx="240" cy="236" r="7" />
+                        <circle cx="372" cy="217" r="7" />
+                        <circle cx="431" cy="148" r="7" />
+                      </g>
+                    </svg>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="outro">
+                <p class="outro__line">
+                  <span data-i18n="outro.main"></span>
+                  <em class="accent-phrase" data-i18n="outro.accent"></em>
+                </p>
+                <a class="btn btn--primary" href="#quote">
+                  <span class="btn__dot" aria-hidden="true"></span>
+                  <span data-i18n="cta.quote"></span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <nav class="rail" data-i18n-attr="aria-label:rail.label">
+            <ol>
+              <li data-tint="hire">
+                <a href="#step-1"
+                  ><span aria-hidden="true">01</span> <span data-i18n="ch1.label"></span
+                ></a>
+              </li>
+              <li data-tint="deploy">
+                <a href="#step-2"
+                  ><span aria-hidden="true">02</span> <span data-i18n="ch2.label"></span
+                ></a>
+              </li>
+              <li data-tint="pay">
+                <a href="#step-3"
+                  ><span aria-hidden="true">03</span> <span data-i18n="ch3.label"></span
+                ></a>
+              </li>
+              <li data-tint="comply">
+                <a href="#step-4"
+                  ><span aria-hidden="true">04</span> <span data-i18n="ch4.label"></span
+                ></a>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <section class="trust" id="trust" aria-labelledby="trust-h">
+        <div class="container">
+          <!--stats-->
+          <h2 class="sr-only" id="trust-h" data-i18n="trust.title"></h2>
+          <ul class="chips marquee" aria-labelledby="trust-h">
+            <li class="chip" data-tint="comply" data-i18n="trust.c1"></li>
+            <li class="chip" data-tint="comply" data-i18n="trust.c2"></li>
+            <li class="chip" data-tint="comply" data-i18n="trust.c3"></li>
+            <li class="chip" data-tint="comply" data-i18n="trust.c4"></li>
+            <li class="chip" data-tint="comply" data-i18n="trust.c5"></li>
+            <li class="chip" data-tint="pay" data-i18n="trust.c6"></li>
+            <li class="chip" data-tint="deploy" data-i18n="trust.c7"></li>
+            <li class="chip" data-tint="hire" data-i18n="trust.c8"></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="services section" id="services" aria-labelledby="services-h">
+        <div class="container">
+          <header class="section__head">
+            <p class="label" data-i18n="services.label"></p>
+            <h2 id="services-h" data-i18n="services.title"></h2>
+          </header>
+          <ul class="cards cards--services">
+            <li class="card" data-tint="hire">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-users" /></svg
+              ></span>
+              <h3>
+                <span data-i18n="svc1.title"></span>
+                <span class="card__tag label" data-i18n="svc1.tag"></span>
+              </h3>
+              <p data-i18n="svc1.text"></p>
+              <a class="card__link" href="{{site.recruitkrUrl}}" target="_blank" rel="noopener">
+                <span data-i18n="svc1.link"></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-ext" /></svg>
+              </a>
+            </li>
+            <li class="card" data-tint="deploy">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-badge" /></svg
+              ></span>
+              <h3 data-i18n="svc2.title"></h3>
+              <p data-i18n="svc2.text"></p>
+            </li>
+            <li class="card" data-tint="deploy">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg
+              ></span>
+              <h3 data-i18n="svc3.title"></h3>
+              <p data-i18n="svc3.text"></p>
+            </li>
+            <li class="card" data-tint="pay">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-rupee" /></svg
+              ></span>
+              <h3 data-i18n="svc4.title"></h3>
+              <p data-i18n="svc4.text"></p>
+            </li>
+            <li class="card" data-tint="comply">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-shield" /></svg
+              ></span>
+              <h3 data-i18n="svc5.title"></h3>
+              <p data-i18n="svc5.text"></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="one section" id="one-partner" aria-labelledby="one-h">
+        <div class="container one__in">
+          <div class="one__copy">
+            <p class="label" data-i18n="one.label"></p>
+            <h2 id="one-h" data-i18n="one.title"></h2>
+            <ul class="points">
+              <li data-i18n="one.p1"></li>
+              <li data-i18n="one.p2"></li>
+              <li data-i18n="one.p3"></li>
+            </ul>
+          </div>
+          <div class="stack" aria-hidden="true">
+            <div class="stack__in">
+              <div class="plate" data-tint="comply" style="--i: 0">
+                <span data-i18n="ch4.label"></span>
+              </div>
+              <div class="plate" data-tint="pay" style="--i: 1">
+                <span data-i18n="ch3.label"></span>
+              </div>
+              <div class="plate" data-tint="deploy" style="--i: 2">
+                <span data-i18n="ch2.label"></span>
+              </div>
+              <div class="plate" data-tint="hire" style="--i: 3">
+                <span data-i18n="ch1.label"></span>
+              </div>
+              <div class="plate plate--slab" style="--i: 3">
+                <span data-i18n="brand.name"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="industries section" id="industries" aria-labelledby="industries-h">
+        <div class="container">
+          <header class="section__head">
+            <p class="label" data-i18n="industries.label"></p>
+            <h2 id="industries-h" data-i18n="industries.title"></h2>
+          </header>
+          <ul class="cards cards--industries">
+            <li class="card" data-tint="deploy">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-factory" /></svg
+              ></span>
+              <h3 data-i18n="ind1.title"></h3>
+              <p data-i18n="ind1.text"></p>
+            </li>
+            <li class="card" data-tint="deploy">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-truck" /></svg
+              ></span>
+              <h3 data-i18n="ind2.title"></h3>
+              <p data-i18n="ind2.text"></p>
+            </li>
+            <li class="card" data-tint="deploy">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-cross" /></svg
+              ></span>
+              <h3 data-i18n="ind3.title"></h3>
+              <p data-i18n="ind3.text"></p>
+            </li>
+            <li class="card" data-tint="deploy">
+              <span class="card__icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-laptop" /></svg
+              ></span>
+              <h3 data-i18n="ind4.title"></h3>
+              <p data-i18n="ind4.text"></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="compliance section"
+        id="compliance"
+        aria-labelledby="compliance-h"
+        data-tint="comply"
+      >
+        <div class="container compliance__in">
+          <header class="section__head">
+            <p class="label" data-i18n="compliance.label"></p>
+            <h2 id="compliance-h" data-i18n="compliance.title"></h2>
+            <p
+              class="compliance__note"
+              data-flag="showLabourCodesNote"
+              data-i18n="compliance.labourNote"
+            ></p>
+          </header>
+          <dl class="acts">
+            <div class="act">
+              <dt>PF</dt>
+              <dd data-i18n="cmp.pf"></dd>
+            </div>
+            <div class="act">
+              <dt>ESIC</dt>
+              <dd data-i18n="cmp.esic"></dd>
+            </div>
+            <div class="act">
+              <dt>PT</dt>
+              <dd data-i18n="cmp.pt"></dd>
+            </div>
+            <div class="act">
+              <dt>LWF</dt>
+              <dd data-i18n="cmp.lwf"></dd>
+            </div>
+            <div class="act">
+              <dt>CLRA</dt>
+              <dd data-i18n="cmp.clra"></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="quote section" id="quote" aria-labelledby="quote-h">
+        <div class="container quote__in">
+          <header class="section__head">
+            <p class="label" data-i18n="quote.label"></p>
+            <h2 id="quote-h">
+              <span data-i18n="quote.title"></span>
+              <em class="accent-phrase" data-i18n="quote.titleAccent"></em>
+            </h2>
+          </header>
+
+          <form
+            class="form card"
+            id="quote-form"
+            method="post"
+            data-endpoint="{{site.form.endpoint}}"
+          >
+            <div class="form__body">
+              <div class="form__progress js-only">
+                <p class="label">
+                  <span data-i18n="f.stepWord"></span> <span id="f-step-n">1</span>/3
+                </p>
+                <div class="form__bar" aria-hidden="true"></div>
+              </div>
+              <div class="form__summary" id="f-summary" aria-live="polite"></div>
+
+              <fieldset class="form__step" data-step="1">
+                <legend><h3 data-i18n="f.step1"></h3></legend>
+                <fieldset class="field" id="f-services">
+                  <legend class="field__label">
+                    <span data-i18n="f.services"></span>
+                    <span class="req" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="checks">
+                    <label class="check">
+                      <input type="checkbox" name="services" value="recruitment" />
+                      <span data-i18n="f.svc1"></span>
+                    </label>
+                    <label class="check">
+                      <input type="checkbox" name="services" value="staffing" />
+                      <span data-i18n="svc2.title"></span>
+                    </label>
+                    <label class="check">
+                      <input type="checkbox" name="services" value="deployment" />
+                      <span data-i18n="svc3.title"></span>
+                    </label>
+                    <label class="check">
+                      <input type="checkbox" name="services" value="payroll" />
+                      <span data-i18n="svc4.title"></span>
+                    </label>
+                    <label class="check">
+                      <input type="checkbox" name="services" value="compliance" />
+                      <span data-i18n="svc5.title"></span>
+                    </label>
+                  </div>
+                  <p class="field__error" id="f-services-error" data-i18n="e.services" hidden></p>
+                </fieldset>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="f-headcount" data-i18n="f.headcount"></label>
+                    <select id="f-headcount" name="headcount">
+                      <option value="" data-i18n="f.select"></option>
+                      <option>1–25</option>
+                      <option>26–100</option>
+                      <option>101–500</option>
+                      <option>500+</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f-industry" data-i18n="f.industry"></label>
+                    <select id="f-industry" name="industry">
+                      <option value="" data-i18n="f.select"></option>
+                      <option value="manufacturing" data-i18n="ind1.title"></option>
+                      <option value="logistics" data-i18n="ind2.title"></option>
+                      <option value="healthcare" data-i18n="ind3.title"></option>
+                      <option value="it" data-i18n="ind4.title"></option>
+                      <option value="other" data-i18n="f.other"></option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__step" data-step="2">
+                <legend><h3 data-i18n="f.step2"></h3></legend>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="f-company">
+                      <span data-i18n="f.company"></span>
+                      <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="f-company"
+                      name="company"
+                      type="text"
+                      autocomplete="organization"
+                      required
+                    />
+                    <p class="field__error" id="f-company-error" data-i18n="e.company" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f-city" data-i18n="f.city"></label>
+                    <input id="f-city" name="city" type="text" autocomplete="address-level2" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f-message" data-i18n="f.message"></label>
+                  <textarea
+                    id="f-message"
+                    name="message"
+                    rows="4"
+                    maxlength="500"
+                    aria-describedby="f-message-hint"
+                  ></textarea>
+                  <p class="field__hint" id="f-message-hint">
+                    <span data-i18n="f.messageHint"></span>
+                    <span class="js-only">· <span id="f-message-count">0</span>/500</span>
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__step" data-step="3">
+                <legend><h3 data-i18n="f.step3"></h3></legend>
+                <div class="field">
+                  <label class="field__label" for="f-name">
+                    <span data-i18n="f.name"></span>
+                    <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required />
+                  <p class="field__error" id="f-name-error" data-i18n="e.name" hidden></p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="f-email">
+                      <span data-i18n="f.email"></span>
+                      <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input id="f-email" name="email" type="email" autocomplete="email" required />
+                    <p class="field__error" id="f-email-error" data-i18n="e.email" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f-phone">
+                      <span data-i18n="f.phone"></span>
+                      <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="f-phone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      pattern="(\+91[\s\-]?)?[6-9]\d{4}[\s\-]?\d{5}"
+                      aria-describedby="f-phone-hint"
+                      required
+                    />
+                    <p class="field__hint" id="f-phone-hint" data-i18n="f.phoneHint"></p>
+                    <p class="field__error" id="f-phone-error" data-i18n="e.phone" hidden></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="check check--consent">
+                    <input id="f-consent" type="checkbox" name="consent" value="yes" required />
+                    <span
+                      ><span data-i18n="f.consent"></span>
+                      <span class="req" aria-hidden="true">*</span></span
+                    >
+                  </label>
+                  <p class="field__error" id="f-consent-error" data-i18n="e.consent" hidden></p>
+                </div>
+              </fieldset>
+
+              <div class="hp" aria-hidden="true">
+                <label>
+                  <span data-i18n="f.hp"></span>
+                  <input type="text" name="website" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+
+              <div class="form__failure" id="f-failure" role="alert" hidden>
+                <p><strong data-i18n="f.failTitle"></strong></p>
+                <p data-i18n="f.failText"></p>
+                <div class="form__actions">
+                  <a class="btn btn--secondary btn--sm" href="tel:{{site.phoneE164}}">
+                    <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                    <span data-i18n="cta.call"></span>
+                    <span>{{site.phoneDisplay}}</span>
+                  </a>
+                  <a
+                    class="btn btn--secondary btn--sm"
+                    href="{{site.whatsapp}}"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-wa" /></svg>
+                    <span data-i18n="cta.whatsapp"></span>
+                  </a>
+                </div>
+              </div>
+
+              <p class="form__privacy">
+                <span data-i18n="f.privacy"></span>
+                <a href="/privacy.html" data-i18n="f.privacyLink"></a>
+              </p>
+              <div class="form__nav">
+                <button class="btn btn--secondary js-only" type="button" data-back>
+                  <span data-i18n="f.back"></span>
+                </button>
+                <button class="btn btn--primary js-only" type="button" data-next>
+                  <span data-i18n="f.next"></span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+                <button class="btn btn--primary" type="submit">
+                  <span data-i18n="f.submit"></span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form__done" id="f-success" hidden>
+              <h3 id="f-success-title" tabindex="-1" data-i18n="f.doneTitle"></h3>
+              <p data-i18n="f.doneText"></p>
+              <div class="form__actions">
+                <a
+                  class="btn btn--secondary"
+                  href="{{site.whatsapp}}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-wa" /></svg>
+                  <span data-i18n="cta.whatsapp"></span>
+                </a>
+                <a class="btn btn--secondary" href="tel:{{site.phoneE164}}">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                  <span data-i18n="cta.call"></span>
+                  <span>{{site.phoneDisplay}}</span>
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact" aria-labelledby="contact-h">
+        <div class="container">
+          <h2 id="contact-h" data-i18n="contact.title"></h2>
+          <ul class="contact__grid">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+              <h3 class="label" data-i18n="contact.phoneLabel"></h3>
+              <a href="tel:{{site.phoneE164}}">{{site.phoneDisplay}}</a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-wa" /></svg>
+              <h3 class="label" data-i18n="contact.whatsappLabel"></h3>
+              <a
+                href="{{site.whatsapp}}"
+                target="_blank"
+                rel="noopener"
+                data-i18n="cta.whatsapp"
+              ></a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>
+              <h3 class="label" data-i18n="contact.hoursLabel"></h3>
+              <p data-i18n="contact.hours"></p>
+              <p class="status" id="open-status" hidden></p>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+              <h3 class="label" data-i18n="contact.addressLabel"></h3>
+              <address data-i18n="contact.address"></address>
+              <a
+                href="{{site.address.mapsUrl}}"
+                target="_blank"
+                rel="noopener"
+                data-i18n="contact.maps"
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__in">
+        <div class="footer__brand">
+          <p class="wordmark">
+            <span class="wordmark__dot" aria-hidden="true"></span>
+            <span data-i18n="brand.name"></span>
+          </p>
+          <address data-i18n="contact.address"></address>
+          <p><a href="tel:{{site.phoneE164}}">{{site.phoneDisplay}}</a></p>
+          <p data-i18n="contact.hours"></p>
+        </div>
+        <nav class="footer__nav" data-i18n-attr="aria-label:footer.label">
+          <a href="#services" data-i18n="nav.services"></a>
+          <a href="#industries" data-i18n="nav.industries"></a>
+          <a href="#compliance" data-i18n="nav.compliance"></a>
+          <a href="#contact" data-i18n="nav.contact"></a>
+          <a href="/privacy.html" data-i18n="footer.privacy"></a>
+        </nav>
+        <div class="footer__base">
+          <a
+            href="{{site.recruitkrUrl}}"
+            target="_blank"
+            rel="noopener"
+            data-i18n="footer.recruitkr"
+          ></a>
+          <button
+            type="button"
+            class="motion-toggle js-only"
+            id="motion-toggle"
+            aria-pressed="true"
+          >
+            <span data-i18n="motion.label"></span>:
+            <span id="motion-state" data-i18n="motion.on"></span>
+          </button>
+          <p>© {{year}} <span data-i18n="brand.name"></span></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

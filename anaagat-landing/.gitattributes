@@ -1,0 +1,4 @@
+# Keep LF line endings on every machine: Prettier's check (npm run lint) expects them.
+* text=auto eol=lf
+*.jpg binary
+*.woff2 binary
