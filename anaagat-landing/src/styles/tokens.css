@@ -29,7 +29,12 @@
 
   --font-display: 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
   --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Playfair Display', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
+  /* Headlines (h1, h2, chapter titles, closing lines): the upright serif. */
+  --font-headline: 'Playfair Display', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
+  --w-headline: 500;
+  --ls-headline: -0.02em;
+  --lh-headline: 1.04;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --w-display: 600;
   --w-ui: 600;
@@ -105,7 +110,12 @@
 :root:lang(hi) {
   --font-display: 'Mukta', 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
   --font-body: 'Mukta', 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-serif: 'Tiro Devanagari Hindi', 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif;
+  /* Hindi headlines stay in Mukta: the Latin serif has no Devanagari. */
+  --font-headline: 'Mukta', 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
+  --w-headline: 700;
+  --ls-headline: 0;
+  --lh-headline: 1.06;
   --font-mono: 'JetBrains Mono', 'Mukta', ui-monospace, monospace;
   --w-display: 700;
   --w-ui: 500;
@@ -140,6 +150,14 @@
   size-adjust: 107.06%;
   ascent-override: 90.49%;
   descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair Fallback';
+  src: local('Georgia');
+  size-adjust: 101.7%;
+  ascent-override: 106.4%;
+  descent-override: 24.7%;
   line-gap-override: 0%;
 }
 @font-face {

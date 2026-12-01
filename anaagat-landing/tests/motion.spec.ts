@@ -187,10 +187,23 @@ test('reduced motion: nothing pins and nothing moves', async ({ page }) => {
     });
     expect(moving).toEqual({ running: 0, moved: [] });
   }
-  // The plates stay apart: no scrubbed compression.
+  // The pages stay open: nothing scrubs the stack closed.
   expect(
     await page.locator('.stack').evaluate((el) => getComputedStyle(el).getPropertyValue('--k')),
-  ).toBe('');
+  ).toBe('1.3');
+});
+
+test('the stack arrives closed and opens into four pages as it scrolls in', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?tier=none'); // no pinned story: the stack is a short scroll away
+  const stack = page.locator('.stack');
+  const k = () => stack.evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--k')));
+  await expect.poll(k).toBeLessThan(0.2);
+  await expect(stack.locator('.plate--slab')).toHaveCSS('opacity', '1');
+  await stack.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(k).toBeGreaterThan(1.25);
+  await expect(stack.locator('.plate--slab')).toHaveCSS('opacity', '0');
+  await expect(stack.locator('.plate[data-tint="hire"] span')).toHaveCSS('opacity', '1');
 });
 
 test('motion toggle: switches live, keeps what was typed, and is remembered', async ({ page }) => {

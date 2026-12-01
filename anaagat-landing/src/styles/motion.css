@@ -88,6 +88,42 @@
   mix-blend-mode: normal;
 }
 
+/* Headlines light up letter by letter as they scroll in, and dim again as they pass under the
+   header. Scroll-driven CSS on real text: a soft-edged gradient slides along the line and is clipped
+   to the letters. Browsers without scroll timelines (Firefox today) show the plain headline. */
+@supports (animation-timeline: view()) {
+  [data-motion='on'] .lit {
+    background: linear-gradient(
+        90deg,
+        currentColor 46%,
+        color-mix(in srgb, currentColor 16%, transparent) 54%
+      )
+      100% 0 / 220% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lit linear both;
+    animation-timeline: view();
+  }
+  [data-motion='on'] .lit::selection {
+    -webkit-text-fill-color: var(--on-accent);
+  }
+  /* Progress runs from the line entering at the bottom (0%) to leaving at the top (100%). */
+  @keyframes lit {
+    0%,
+    8% {
+      background-position-x: 100%;
+    }
+    36%,
+    88% {
+      background-position-x: 0%;
+    }
+    100% {
+      background-position-x: 100%;
+    }
+  }
+}
+
 /* Motion off: the footer toggle, or the system's reduced-motion setting (the boot script maps both
    to data-motion). Nothing moves; state changes are instant. */
 [data-motion='off'] {

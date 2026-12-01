@@ -26,7 +26,7 @@
       as="font"
       type="font/woff2"
       crossorigin
-      href="/node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2"
+      href="/node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2"
     />
     <link
       rel="preload"
@@ -484,7 +484,7 @@
         <div class="container">
           <header class="section__head">
             <p class="label" data-i18n="services.label"></p>
-            <h2 id="services-h" data-i18n="services.title"></h2>
+            <h2 id="services-h"><span class="lit" data-i18n="services.title"></span></h2>
           </header>
           <ul class="cards cards--services">
             <li class="card" data-tint="hire">
@@ -541,7 +541,7 @@
         <div class="container one__in">
           <div class="one__copy">
             <p class="label" data-i18n="one.label"></p>
-            <h2 id="one-h" data-i18n="one.title"></h2>
+            <h2 id="one-h"><span class="lit" data-i18n="one.title"></span></h2>
             <ul class="points">
               <li data-i18n="one.p1"></li>
               <li data-i18n="one.p2"></li>
@@ -574,7 +574,7 @@
         <div class="container">
           <header class="section__head">
             <p class="label" data-i18n="industries.label"></p>
-            <h2 id="industries-h" data-i18n="industries.title"></h2>
+            <h2 id="industries-h"><span class="lit" data-i18n="industries.title"></span></h2>
           </header>
           <ul class="cards cards--industries">
             <li class="card" data-tint="deploy">
@@ -622,7 +622,7 @@
         <div class="container compliance__in">
           <header class="section__head">
             <p class="label" data-i18n="compliance.label"></p>
-            <h2 id="compliance-h" data-i18n="compliance.title"></h2>
+            <h2 id="compliance-h"><span class="lit" data-i18n="compliance.title"></span></h2>
             <p
               class="compliance__note"
               data-flag="showLabourCodesNote"
@@ -659,8 +659,8 @@
           <header class="section__head">
             <p class="label" data-i18n="quote.label"></p>
             <h2 id="quote-h">
-              <span data-i18n="quote.title"></span>
-              <em class="accent-phrase" data-i18n="quote.titleAccent"></em>
+              <span class="lit" data-i18n="quote.title"></span>
+              <em class="accent-phrase lit" data-i18n="quote.titleAccent"></em>
             </h2>
           </header>
 
@@ -896,7 +896,7 @@
 
       <section class="contact section" id="contact" aria-labelledby="contact-h">
         <div class="container">
-          <h2 id="contact-h" data-i18n="contact.title"></h2>
+          <h2 id="contact-h"><span class="lit" data-i18n="contact.title"></span></h2>
           <ul class="contact__grid">
             <li>
               <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
@@ -937,29 +937,45 @@
 
     <footer class="footer">
       <div class="container footer__in">
-        <div class="footer__brand">
-          <p class="wordmark">
-            <span class="wordmark__dot" aria-hidden="true"></span>
-            <span data-i18n="brand.name"></span>
+        <div class="footer__cta">
+          <p class="footer__line">
+            <span class="lit" data-i18n="outro.main"></span>
+            <em class="accent-phrase lit" data-i18n="outro.accent"></em>
           </p>
-          <address data-i18n="contact.address"></address>
-          <p><a href="tel:{{site.phoneE164}}">{{site.phoneDisplay}}</a></p>
-          <p data-i18n="contact.hours"></p>
+          <a class="btn btn--primary" href="#quote" data-i18n="cta.quote"></a>
         </div>
-        <nav class="footer__nav" data-i18n-attr="aria-label:footer.label">
-          <a href="#services" data-i18n="nav.services"></a>
-          <a href="#industries" data-i18n="nav.industries"></a>
-          <a href="#compliance" data-i18n="nav.compliance"></a>
-          <a href="#contact" data-i18n="nav.contact"></a>
-          <a href="/privacy.html" data-i18n="footer.privacy"></a>
-        </nav>
+        <div class="footer__cols">
+          <nav class="footer__nav" data-i18n-attr="aria-label:footer.label">
+            <div class="footer__col">
+              <p class="label" data-i18n="footer.explore"></p>
+              <a href="#services" data-i18n="nav.services"></a>
+              <a href="#how" data-i18n="nav.how"></a>
+              <a href="#industries" data-i18n="nav.industries"></a>
+              <a href="#compliance" data-i18n="nav.compliance"></a>
+            </div>
+            <div class="footer__col">
+              <p class="label" data-i18n="footer.company"></p>
+              <a href="#contact" data-i18n="nav.contact"></a>
+              <a href="/privacy.html" data-i18n="footer.privacy"></a>
+              <a
+                href="{{site.recruitkrUrl}}"
+                target="_blank"
+                rel="noopener"
+                data-i18n="footer.recruitkr"
+              ></a>
+            </div>
+          </nav>
+          <div class="footer__col footer__contact">
+            <p class="label" data-i18n="contact.title"></p>
+            <address data-i18n="contact.address"></address>
+            <a href="tel:{{site.phoneE164}}">{{site.phoneDisplay}}</a>
+            <p data-i18n="contact.hours"></p>
+          </div>
+        </div>
+        <!-- The name as wide as the page. Decorative: the copyright line below carries the name. -->
+        <p class="footer__mark" aria-hidden="true">Anaagat</p>
         <div class="footer__base">
-          <a
-            href="{{site.recruitkrUrl}}"
-            target="_blank"
-            rel="noopener"
-            data-i18n="footer.recruitkr"
-          ></a>
+          <p>© {{year}} <span data-i18n="brand.name"></span></p>
           <button
             type="button"
             class="motion-toggle js-only"
@@ -969,7 +985,6 @@
             <span data-i18n="motion.label"></span>:
             <span id="motion-state" data-i18n="motion.on"></span>
           </button>
-          <p>© {{year}} <span data-i18n="brand.name"></span></p>
         </div>
       </div>
     </footer>

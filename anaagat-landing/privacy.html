@@ -16,7 +16,7 @@
       as="font"
       type="font/woff2"
       crossorigin
-      href="/node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2"
+      href="/node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2"
     />
     <link
       rel="preload"
@@ -144,28 +144,44 @@
 
     <footer class="footer">
       <div class="container footer__in">
-        <div class="footer__brand">
-          <p class="wordmark">
-            <span class="wordmark__dot" aria-hidden="true"></span>
-            <span data-i18n="brand.name"></span>
+        <div class="footer__cta">
+          <p class="footer__line">
+            <span class="lit" data-i18n="outro.main"></span>
+            <em class="accent-phrase lit" data-i18n="outro.accent"></em>
           </p>
-          <address data-i18n="contact.address"></address>
-          <p><a href="tel:{{site.phoneE164}}">{{site.phoneDisplay}}</a></p>
-          <p data-i18n="contact.hours"></p>
+          <a class="btn btn--primary" href="/#quote" data-i18n="cta.quote"></a>
         </div>
-        <nav class="footer__nav" data-i18n-attr="aria-label:footer.label">
-          <a href="/#services" data-i18n="nav.services"></a>
-          <a href="/#industries" data-i18n="nav.industries"></a>
-          <a href="/#compliance" data-i18n="nav.compliance"></a>
-          <a href="/#contact" data-i18n="nav.contact"></a>
-        </nav>
+        <div class="footer__cols">
+          <nav class="footer__nav" data-i18n-attr="aria-label:footer.label">
+            <div class="footer__col">
+              <p class="label" data-i18n="footer.explore"></p>
+              <a href="/#services" data-i18n="nav.services"></a>
+              <a href="/#how" data-i18n="nav.how"></a>
+              <a href="/#industries" data-i18n="nav.industries"></a>
+              <a href="/#compliance" data-i18n="nav.compliance"></a>
+            </div>
+            <div class="footer__col">
+              <p class="label" data-i18n="footer.company"></p>
+              <a href="/#contact" data-i18n="nav.contact"></a>
+              <a
+                href="{{site.recruitkrUrl}}"
+                target="_blank"
+                rel="noopener"
+                data-i18n="footer.recruitkr"
+              ></a>
+            </div>
+          </nav>
+          <div class="footer__col footer__contact">
+            <p class="label" data-i18n="contact.title"></p>
+            <address data-i18n="contact.address"></address>
+            <a href="tel:{{site.phoneE164}}">{{site.phoneDisplay}}</a>
+            <p data-i18n="contact.hours"></p>
+          </div>
+        </div>
+        <!-- The name as wide as the page. Decorative: the copyright line below carries the name. -->
+        <p class="footer__mark" aria-hidden="true">Anaagat</p>
         <div class="footer__base">
-          <a
-            href="{{site.recruitkrUrl}}"
-            target="_blank"
-            rel="noopener"
-            data-i18n="footer.recruitkr"
-          ></a>
+          <p>© {{year}} <span data-i18n="brand.name"></span></p>
           <button
             type="button"
             class="motion-toggle js-only"
@@ -175,7 +191,6 @@
             <span data-i18n="motion.label"></span>:
             <span id="motion-state" data-i18n="motion.on"></span>
           </button>
-          <p>© {{year}} <span data-i18n="brand.name"></span></p>
         </div>
       </div>
     </footer>

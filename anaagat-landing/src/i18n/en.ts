@@ -184,6 +184,8 @@ export const en = {
   'motion.on': 'On',
   'motion.off': 'Off',
   'footer.label': 'Footer',
+  'footer.explore': 'Explore',
+  'footer.company': 'Company',
   'footer.recruitkr': 'Recruitment services via RecruitKr',
   'footer.privacy': 'Privacy notice',
 

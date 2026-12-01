@@ -38,15 +38,19 @@ h3 {
   font-weight: var(--w-display);
   text-wrap: balance;
 }
+h1,
+h2 {
+  font-family: var(--font-headline);
+  font-weight: var(--w-headline);
+  letter-spacing: var(--ls-headline);
+}
 h1 {
   font-size: clamp(2.75rem, calc(6.2vw + 0.5rem), 6.5rem);
-  line-height: var(--lh-h1);
-  letter-spacing: var(--ls-h1);
+  line-height: var(--lh-headline);
 }
 h2 {
   font-size: clamp(2rem, calc(3.6vw + 0.5rem), 3.75rem);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--ls-h2);
+  line-height: calc(var(--lh-headline) + 0.06);
 }
 h3 {
   font-size: 1.375rem;
@@ -104,18 +108,17 @@ svg {
   color: var(--on-accent);
 }
 
-/* The one serif phrase a headline may carry. */
+/* The one accent phrase a headline may carry: same upright serif as the headline, in the accent. */
 .accent-phrase {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.07em;
-  letter-spacing: -0.01em;
+  font-style: normal;
   color: var(--accent-text);
 }
+/* Hindi: the headline is Mukta, so the phrase keeps its own italic serif. */
 :lang(hi) .accent-phrase {
+  font-style: italic;
+  font-weight: 400;
   font-size: 0.94em;
-  letter-spacing: 0;
 }
 
 .label {

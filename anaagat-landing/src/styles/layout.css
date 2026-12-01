@@ -171,41 +171,86 @@
   justify-content: center;
 }
 
-/* Footer */
+/* Footer. The layout follows a pattern from the footer.design gallery (Lantern's footer): a closing
+   line with one button, labelled link columns, then the name as wide as the page. */
 .footer {
-  padding-block: 56px 40px;
+  padding-block: clamp(56px, 8vw, 96px) 28px;
   border-top: 1px solid var(--line);
   color: var(--text-2);
   font-size: 0.9375rem;
 }
 .footer__in {
+  container-type: inline-size; /* the big name is sized in cqi */
+}
+.footer__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.footer__line {
+  max-width: none;
+  font: var(--w-headline) clamp(1.75rem, calc(2.4vw + 1rem), 3rem) / calc(var(--lh-headline) + 0.06)
+    var(--font-headline);
+  letter-spacing: var(--ls-headline);
+  color: var(--text);
+}
+.footer__cols {
   display: grid;
   gap: 40px;
-}
-.footer__brand {
-  display: grid;
-  gap: 6px;
-}
-.footer__brand .wordmark {
-  margin-bottom: 10px;
-}
-.footer a {
-  text-decoration: none;
-}
-.footer a:hover {
-  color: var(--text);
-  text-decoration: underline;
+  padding-block: 40px clamp(40px, 6vw, 72px);
 }
 .footer__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.footer__col {
   display: grid;
   align-content: start;
   justify-items: start;
 }
-.footer__nav a,
-.footer__base a,
-.footer__brand a {
+.footer__col .label {
+  margin-bottom: 8px;
+}
+.footer__contact {
+  row-gap: 9px; /* same rhythm as the link columns, whose links carry 9px padding */
+  max-width: 34ch;
+}
+.footer a:not(.btn) {
   display: inline-block;
   padding-block: 9px;
+  text-decoration: none;
+}
+.footer a:not(.btn):hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.footer__mark {
+  max-width: none;
+  /* Bottom padding keeps the g's tail inside the box: the gradient only paints inside it. */
+  padding-bottom: 0.14em;
+  /* Always the Latin face, so the name is the same width on the Hindi page. */
+  font:
+    600 min(28vw, 352px) / 0.82 'Inter Tight',
+    'Inter Tight Fallback',
+    system-ui,
+    sans-serif;
+  font-size: 28.4cqi; /* fills the row; older browsers keep the line above */
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--text) 90%, transparent),
+    color-mix(in srgb, var(--text) 6%, transparent) 92%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
 }
 .footer__base {
   display: flex;
@@ -213,8 +258,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  font-size: 0.875rem;
 }
 .motion-toggle {
   min-height: 44px;
@@ -229,10 +274,11 @@
   color: var(--text);
 }
 @media (min-width: 768px) {
-  .footer__in {
-    grid-template-columns: 2fr 1fr;
+  .footer__cols {
+    grid-template-columns: 1fr auto;
   }
-  .footer__base {
-    grid-column: 1 / -1;
+  .footer__nav {
+    grid-template-columns: repeat(2, max-content);
+    gap: 72px;
   }
 }

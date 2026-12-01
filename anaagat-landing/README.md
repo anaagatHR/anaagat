@@ -65,7 +65,7 @@ npm run lhci -- --collect.settings.preset=desktop
 | ------------------------------------ | ---------------------------------------------------------------- |
 | Initial JS ≤ 90 kB gzip              | 66 kB (app + gsap + lenis)                                       |
 | three.js chunk ≤ 170 kB gzip, lazy   | 135 kB                                                           |
-| Fonts ≤ 140 kB                       | English 134 kB. **Hindi 538 kB** (see below)                     |
+| Fonts ≤ 140 kB                       | English 135 kB. **Hindi 538 kB** (see below)                     |
 | Lighthouse mobile: performance ≥ 90  | 92 to 97 over three runs; accessibility, best practices, SEO 100 |
 | Lighthouse desktop: performance ≥ 95 | 99                                                               |
 | LCP ≤ 2.0 s, CLS ≤ 0.02              | Mobile 0.8 to 0.9 s, 0.005. Desktop 0.8 s, 0                     |
@@ -93,4 +93,4 @@ npm run lhci -- --collect.settings.preset=desktop
 
 gsap 3.15.1 · lenis 1.3.29 · three 0.187.0 · vite 6.4.6 · typescript 6.0.3 · @playwright/test 1.65.1 ·
 @lhci/cli 0.16.1 · @axe-core/playwright 4.14.1 · eslint 10.16.0 · prettier 3.10.1 · @fontsource 5.3.0
-(inter, inter-tight, instrument-serif, jetbrains-mono, mukta, tiro-devanagari-hindi)
+(inter, inter-tight, playfair-display, jetbrains-mono, mukta, tiro-devanagari-hindi)

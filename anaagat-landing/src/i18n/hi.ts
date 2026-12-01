@@ -177,6 +177,8 @@ export const hi: Dict = {
   'motion.on': 'चालू',
   'motion.off': 'बंद',
   'footer.label': 'फ़ुटर',
+  'footer.explore': 'देखें',
+  'footer.company': 'कंपनी',
   'footer.recruitkr': 'भर्ती सेवाएँ RecruitKr के ज़रिए',
   'footer.privacy': 'गोपनीयता सूचना',
 
