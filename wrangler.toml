@@ -1,7 +1,8 @@
 # Cloudflare Pages project for anaagathr.com. Secrets are NOT kept here: set them in the Pages dashboard
 # (Settings > Variables and Secrets) or locally in .dev.vars (see .dev.vars.example).
 name = "anaagat"
-pages_build_output_dir = "public"
+# Made by `npm run build`: public/ with the built landing page on top (tools/build-site.mjs).
+pages_build_output_dir = "site"
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 

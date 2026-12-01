@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "cd anaagat-landing && npm ci && npm run build && cd .. && node tools/build-site.mjs",
     "dev": "wrangler pages dev",
     "db:local": "wrangler d1 execute anaagat --local --file schema.sql",
     "db:remote": "wrangler d1 execute anaagat --remote --file schema.sql",

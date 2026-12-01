@@ -1,6 +1,9 @@
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
 
+# build output (npm run build)
+/site/
+
 # dependencies, local Cloudflare state and secrets
 node_modules/
 .wrangler/

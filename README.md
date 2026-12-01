@@ -2,7 +2,8 @@
 
 Website for Anaagat Humanpower ([anaagathr.com](https://anaagathr.com)), hosted on Cloudflare Pages.
 
-- **Site**: static HTML/CSS in `public/` (home, blog, privacy, terms, 404), with one shared header and footer in `public/partials/`.
+- **Home and privacy pages**: built from `anaagat-landing/` (Vite, see its README). `npm run build` puts them on top of `public/` in `site/`, the folder that is deployed.
+- **Blog, terms, 404**: static HTML/CSS in `public/`, with one shared header and footer in `public/partials/`. The old `public/index.html`, `public/privacy.html` and `public/hi/index.html` are no longer served.
 - **No-code editor**: staff sign in with Google, open any page with `?edit=1`, click text, links or pictures, and save. Edits go live in about a minute, without a rebuild.
 - **Daily blog**: every morning an AI writes a draft from that day's news (with source links). A person publishes it from the dashboard. Nothing goes live on its own.
 
@@ -24,6 +25,7 @@ Website for Anaagat Humanpower ([anaagathr.com](https://anaagathr.com)), hosted 
 npm install
 cp .dev.vars.example .dev.vars      # fill in at least SESSION_SECRET
 npm run db:local                    # create the blog table in the local D1
+npm run build                       # build the landing page and assemble site/
 npm run dev                         # http://localhost:8788
 npm test                            # unit tests (sanitizer, sessions, sign-in rules, RSS, edit keys)
 ```
@@ -38,7 +40,7 @@ npm test                            # unit tests (sanitizer, sessions, sign-in r
    npm run db:remote                             # create the blog table
    ```
 2. **Create the Pages project**: Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git > `anaagatHR/anaagat`.
-   Framework preset: *None*. Build command: `npm ci`. Build output directory: `public`.
+   Framework preset: *None*. Build command: `npm run build`. Build output directory: `site` (read from `wrangler.toml`).
    The KV, D1 and R2 bindings are read from `wrangler.toml`.
 3. **Add the secrets** (Pages project > Settings > Variables and Secrets), using `.dev.vars.example` as the list:
    `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ALLOWED_DOMAINS`, `ADMIN_EMAILS` (optional), `SESSION_SECRET`, `CRON_SECRET`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` (optional).
@@ -77,7 +79,7 @@ Adding new markup? Run `npm run keys` so new text gets an edit key. Existing key
 
 ## Languages, dark mode, icons
 
-- **Hindi**: `public/hi/` holds the Hindi home and blog pages, and `public/partials/*-hi.html` the Hindi header and footer. Every page shows a gold *हिंदी में पढ़ें* button. Visitors whose browser asks for Hindi also see a one-line bar offering the Hindi site. Hindi text is edited with the same no-code editor (open `/hi/?edit=1`). If you change the English page's structure, mirror it in the Hindi page.
+- **Hindi**: the home page switches language on the page itself, and `/hi/` redirects to it in Hindi. `public/hi/` holds the Hindi blog pages, and `public/partials/*-hi.html` the Hindi header and footer. Every page shows a gold *हिंदी में पढ़ें* button. Visitors whose browser asks for Hindi also see a one-line bar offering the Hindi site. Hindi text is edited with the same no-code editor (open `/hi/?edit=1`). If you change the English page's structure, mirror it in the Hindi page.
 - **Dark mode**: the moon/sun button in the header. The first visit follows the device setting, and the choice is remembered in the visitor's browser.
 - **Icons**: `public/favicon.ico` (16 to 64 px), plus `assets/icon-192.png`, `assets/icon-512.png` and `assets/apple-touch-icon.png`.
 

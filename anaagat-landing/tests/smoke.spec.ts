@@ -68,6 +68,12 @@ test('no admin, staff or sign-in link on the public page', async ({ page }) => {
   expect(links.filter((l) => /admin|login|log in|sign.?in|staff|team/i.test(l))).toEqual([]);
 });
 
+test('?lang=hi opens the page in Hindi (the old /hi/ address redirects here)', async ({ page }) => {
+  await page.goto('/?lang=hi');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+  await expect(page.locator('[data-lang="hi"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('language toggle switches, sets lang and persists', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-lang="hi"]').click();

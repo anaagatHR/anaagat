@@ -1,8 +1,9 @@
 // /sitemap.xml, built on request, so a newly published blog post appears in it at once (cached for 10 minutes).
 // English/Hindi page pairs carry hreflang alternates so Google serves the right language.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const PAIRS = [['/', '/hi/'], ['/blog', '/hi/blog']];
-const SINGLE = ['/privacy', '/terms'];
+// The home page is one URL for both languages (the visitor switches on the page).
+const PAIRS = [['/blog', '/hi/blog']];
+const SINGLE = ['/', '/privacy', '/terms'];
 
 export async function onRequestGet({ request, env }) {
   const base = env.SITE_URL || new URL(request.url).origin;
