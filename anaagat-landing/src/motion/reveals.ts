@@ -1,8 +1,9 @@
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
+// Service rows rise by their heading only: moved as a whole, a row would carry its panel off the stage.
 const SECTIONS =
-  '.section__head, .cards > li, .points > li, .act, .contact__grid > li, .form, .stats';
+  '.section__head, .cards > li, .svc__head, .ind > li, .points > li, .act, .contact__grid > li, .form, .stats';
 // Only when the chapters are ordinary stacked sections; in the scroll story they are driven by scroll.
 const CHAPTERS = '.chapter, .outro';
 /** The headline's masked reveal is for larger screens. The same query is in motion.css. */
@@ -23,6 +24,7 @@ export function reveals(moving: boolean): () => void {
         // Already above the screen (the page opened part-way down) counts as entered.
         if (!isIntersecting && boundingClientRect.top > 0) continue;
         watch.unobserve(target);
+        target.classList.remove('is-waiting');
         // Items that share a row arrive one after another.
         const index = target.parentElement ? [...target.parentElement.children].indexOf(target) : 0;
         gsap.to(target, {
@@ -36,9 +38,13 @@ export function reveals(moving: boolean): () => void {
     },
     { rootMargin: '0px 0px -8% 0px' },
   );
-  for (const el of els) watch.observe(el);
+  for (const el of els) {
+    el.classList.add('is-waiting'); // a card's dot icon assembles when the card arrives (motion.css)
+    watch.observe(el);
+  }
   return () => {
     watch.disconnect();
+    for (const el of els) el.classList.remove('is-waiting');
     gsap.killTweensOf(els);
     gsap.set(els, { clearProps: 'all' });
   };

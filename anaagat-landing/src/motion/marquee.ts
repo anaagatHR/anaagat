@@ -18,7 +18,29 @@ export function marquee(signal: AbortSignal): void {
   }
   list.append(...copies);
   list.classList.add('is-running');
+
+  // The row hurries while the page scrolls, then settles back to its own pace.
+  const run = list.getAnimations()[0];
+  let lastY = scrollY;
+  let rate = 1;
+  let frame = 0;
+  const settle = () => {
+    rate += (1 - rate) * 0.08;
+    if (run) run.playbackRate = rate;
+    frame = Math.abs(rate - 1) > 0.01 ? requestAnimationFrame(settle) : 0;
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      rate = Math.min(6, rate + Math.abs(scrollY - lastY) * 0.02);
+      lastY = scrollY;
+      if (!frame) frame = requestAnimationFrame(settle);
+    },
+    { passive: true, signal },
+  );
+
   signal.addEventListener('abort', () => {
+    cancelAnimationFrame(frame);
     for (const copy of copies) copy.remove();
     list.classList.remove('is-running');
   });

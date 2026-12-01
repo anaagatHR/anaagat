@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { site } from './src/config/site';
 import { en } from './src/i18n/en';
 import { posterSvg } from './src/scene/poster.svg';
+import { dotsSvg } from './src/ui/dots';
 import { statsHtml } from './src/ui/stats';
 
 const esc = (s: string) =>
@@ -69,6 +70,9 @@ function staticContent(): Plugin {
           .replace('<!--jsonld-->', jsonLd())
           .replace('<!--poster-->', posterSvg())
           .replace('<!--stats-->', statsHtml('en'))
+          .replace(/<!--dots:(\w+)(:still)?-->/g, (_, name: string, still?: string) =>
+            dotsSvg(name, Boolean(still)),
+          )
           .replace(
             /<(\w+)\b[^>]*\sdata-flag="(\w+)"[^>]*>[^<]*<\/\1>\s*/g,
             (el, _tag, flag: string) => ((site as Record<string, unknown>)[flag] ? el : ''),

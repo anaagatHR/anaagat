@@ -71,29 +71,9 @@
       <symbol id="i-close" viewBox="0 0 24 24">
         <path d="M6 6l12 12M18 6 6 18" />
       </symbol>
-      <symbol id="i-users" viewBox="0 0 24 24">
-        <circle cx="9" cy="8" r="3" />
-        <path
-          d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4c2 .9 3.5 3 3.5 5.6"
-        />
-      </symbol>
-      <symbol id="i-badge" viewBox="0 0 24 24">
-        <rect x="5" y="4" width="14" height="17" rx="2" />
-        <path d="M10 4V2.5h4V4" />
-        <circle cx="12" cy="11" r="2.4" />
-        <path d="M8.5 17.5c0-1.9 1.6-3.2 3.5-3.2s3.5 1.3 3.5 3.2" />
-      </symbol>
       <symbol id="i-pin" viewBox="0 0 24 24">
         <path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z" />
         <circle cx="12" cy="10.500" r="2.3" />
-      </symbol>
-      <symbol id="i-rupee" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M8.5 7.500h7M8.5 10.500h7M8.5 7.500h2a3 3 0 0 1 0 6h-2l4.500 4" />
-      </symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24">
-        <path d="M12 3l7 3v5c0 4.500-3 8.500-7 10-4-1.500-7-5.500-7-10V6z" />
-        <path d="M9 12l2 2 4-4" />
       </symbol>
       <symbol id="i-factory" viewBox="0 0 24 24">
         <path d="M3 21V4h3v8l5-3v3l5-3v3l5-3v12z" />
@@ -486,52 +466,141 @@
             <p class="label" data-i18n="services.label"></p>
             <h2 id="services-h"><span class="lit" data-i18n="services.title"></span></h2>
           </header>
-          <ul class="cards cards--services">
-            <li class="card" data-tint="hire">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-users" /></svg
-              ></span>
-              <h3>
-                <span data-i18n="svc1.title"></span>
-                <span class="card__tag label" data-i18n="svc1.tag"></span>
+          <ul class="svc">
+            <li class="svc__item" data-tint="hire" data-dots="recruit">
+              <h3 class="svc__head">
+                <button
+                  type="button"
+                  class="svc__tab"
+                  id="svc-t1"
+                  aria-expanded="true"
+                  aria-controls="svc-p1"
+                >
+                  <span class="svc__no label" aria-hidden="true">01</span>
+                  <span class="svc__name" data-i18n="svc1.title"></span>
+                  <span class="card__tag label" data-i18n="svc1.tag"></span>
+                </button>
               </h3>
-              <p data-i18n="svc1.text"></p>
-              <a class="card__link" href="{{site.recruitkrUrl}}" target="_blank" rel="noopener">
-                <span data-i18n="svc1.link"></span>
-                <svg class="icon" aria-hidden="true"><use href="#i-ext" /></svg>
-              </a>
+              <div class="svc__panel" id="svc-p1" role="region" aria-labelledby="svc-t1">
+                <div class="svc__body">
+                  <!--dots:recruit-->
+                  <p data-i18n="svc1.text"></p>
+                  <ul class="chips">
+                    <li class="chip" data-i18n="svc1.c1"></li>
+                    <li class="chip" data-i18n="svc1.c2"></li>
+                    <li class="chip" data-i18n="svc1.c3"></li>
+                    <li class="chip" data-i18n="svc1.c4"></li>
+                  </ul>
+                  <a class="card__link" href="{{site.recruitkrUrl}}" target="_blank" rel="noopener"
+                    ><span data-i18n="svc1.link"></span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-ext" /></svg
+                  ></a>
+                </div>
+              </div>
             </li>
-            <li class="card" data-tint="deploy">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-badge" /></svg
-              ></span>
-              <h3 data-i18n="svc2.title"></h3>
-              <p data-i18n="svc2.text"></p>
+            <li class="svc__item" data-tint="hire" data-dots="team">
+              <h3 class="svc__head">
+                <button
+                  type="button"
+                  class="svc__tab"
+                  id="svc-t2"
+                  aria-expanded="true"
+                  aria-controls="svc-p2"
+                >
+                  <span class="svc__no label" aria-hidden="true">02</span>
+                  <span class="svc__name" data-i18n="svc2.title"></span>
+                </button>
+              </h3>
+              <div class="svc__panel" id="svc-p2" role="region" aria-labelledby="svc-t2">
+                <div class="svc__body">
+                  <!--dots:team-->
+                  <p data-i18n="svc2.text"></p>
+                  <ul class="chips">
+                    <li class="chip" data-i18n="svc2.c1"></li>
+                    <li class="chip" data-i18n="svc2.c2"></li>
+                    <li class="chip" data-i18n="svc2.c3"></li>
+                  </ul>
+                </div>
+              </div>
             </li>
-            <li class="card" data-tint="deploy">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg
-              ></span>
-              <h3 data-i18n="svc3.title"></h3>
-              <p data-i18n="svc3.text"></p>
+            <li class="svc__item" data-tint="deploy" data-dots="pin">
+              <h3 class="svc__head">
+                <button
+                  type="button"
+                  class="svc__tab"
+                  id="svc-t3"
+                  aria-expanded="true"
+                  aria-controls="svc-p3"
+                >
+                  <span class="svc__no label" aria-hidden="true">03</span>
+                  <span class="svc__name" data-i18n="svc3.title"></span>
+                </button>
+              </h3>
+              <div class="svc__panel" id="svc-p3" role="region" aria-labelledby="svc-t3">
+                <div class="svc__body">
+                  <!--dots:pin-->
+                  <p data-i18n="svc3.text"></p>
+                  <ul class="chips">
+                    <li class="chip" data-i18n="svc3.c1"></li>
+                    <li class="chip" data-i18n="svc3.c2"></li>
+                    <li class="chip" data-i18n="svc3.c3"></li>
+                    <li class="chip" data-i18n="svc3.c4"></li>
+                  </ul>
+                </div>
+              </div>
             </li>
-            <li class="card" data-tint="pay">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-rupee" /></svg
-              ></span>
-              <h3 data-i18n="svc4.title"></h3>
-              <p data-i18n="svc4.text"></p>
+            <li class="svc__item" data-tint="pay" data-dots="rupee">
+              <h3 class="svc__head">
+                <button
+                  type="button"
+                  class="svc__tab"
+                  id="svc-t4"
+                  aria-expanded="true"
+                  aria-controls="svc-p4"
+                >
+                  <span class="svc__no label" aria-hidden="true">04</span>
+                  <span class="svc__name" data-i18n="svc4.title"></span>
+                </button>
+              </h3>
+              <div class="svc__panel" id="svc-p4" role="region" aria-labelledby="svc-t4">
+                <div class="svc__body">
+                  <!--dots:rupee-->
+                  <p data-i18n="svc4.text"></p>
+                  <ul class="chips">
+                    <li class="chip" data-i18n="svc4.c1"></li>
+                    <li class="chip" data-i18n="svc4.c2"></li>
+                    <li class="chip" data-i18n="svc4.c3"></li>
+                    <li class="chip" data-i18n="svc4.c4"></li>
+                  </ul>
+                </div>
+              </div>
             </li>
-            <li class="card" data-tint="comply">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-shield" /></svg
-              ></span>
-              <h3 data-i18n="svc5.title"></h3>
-              <p data-i18n="svc5.text"></p>
+            <li class="svc__item" data-tint="comply" data-dots="shield">
+              <h3 class="svc__head">
+                <button
+                  type="button"
+                  class="svc__tab"
+                  id="svc-t5"
+                  aria-expanded="true"
+                  aria-controls="svc-p5"
+                >
+                  <span class="svc__no label" aria-hidden="true">05</span>
+                  <span class="svc__name" data-i18n="svc5.title"></span>
+                </button>
+              </h3>
+              <div class="svc__panel" id="svc-p5" role="region" aria-labelledby="svc-t5">
+                <div class="svc__body">
+                  <!--dots:shield-->
+                  <p data-i18n="svc5.text"></p>
+                  <ul class="chips">
+                    <li class="chip">PF</li>
+                    <li class="chip">ESIC</li>
+                    <li class="chip">PT</li>
+                    <li class="chip">LWF</li>
+                    <li class="chip">CLRA</li>
+                  </ul>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
@@ -551,16 +620,16 @@
           <div class="stack" aria-hidden="true">
             <div class="stack__in">
               <div class="plate" data-tint="comply" style="--i: 0">
-                <span data-i18n="ch4.label"></span>
+                <span data-i18n="ch4.label"></span><!--dots:shield:still-->
               </div>
               <div class="plate" data-tint="pay" style="--i: 1">
-                <span data-i18n="ch3.label"></span>
+                <span data-i18n="ch3.label"></span><!--dots:rupee:still-->
               </div>
               <div class="plate" data-tint="deploy" style="--i: 2">
-                <span data-i18n="ch2.label"></span>
+                <span data-i18n="ch2.label"></span><!--dots:pin:still-->
               </div>
               <div class="plate" data-tint="hire" style="--i: 3">
-                <span data-i18n="ch1.label"></span>
+                <span data-i18n="ch1.label"></span><!--dots:team:still-->
               </div>
               <div class="plate plate--slab" style="--i: 3">
                 <span data-i18n="brand.name"></span>
@@ -576,35 +645,66 @@
             <p class="label" data-i18n="industries.label"></p>
             <h2 id="industries-h"><span class="lit" data-i18n="industries.title"></span></h2>
           </header>
-          <ul class="cards cards--industries">
-            <li class="card" data-tint="deploy">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-factory" /></svg
+          <ul class="ind">
+            <li class="ind__item" data-tint="deploy">
+              <span class="ind__icon"
+                ><svg class="ani" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle class="ani__puff" cx="71" cy="18" r="3.5" />
+                  <circle class="ani__puff" cx="74" cy="10" r="4.5" />
+                  <circle class="ani__puff" cx="79" cy="2" r="5.5" />
+                  <path d="M12 82V54l16-12v12l16-12v12l16-12v40" />
+                  <path d="M66 82V26h10v56" />
+                  <path d="M6 82h84" />
+                  <rect class="ani__win" x="18" y="62" width="6" height="8" rx="1" />
+                  <rect class="ani__win" x="34" y="62" width="6" height="8" rx="1" />
+                  <rect class="ani__win" x="50" y="62" width="6" height="8" rx="1" /></svg
               ></span>
               <h3 data-i18n="ind1.title"></h3>
               <p data-i18n="ind1.text"></p>
             </li>
-            <li class="card" data-tint="deploy">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-truck" /></svg
+            <li class="ind__item" data-tint="deploy">
+              <span class="ind__icon"
+                ><svg class="ani" viewBox="0 0 96 96" aria-hidden="true">
+                  <g class="ani__truck">
+                    <rect x="8" y="30" width="46" height="34" rx="3" />
+                    <path d="M54 42h14l14 13v9H54z" />
+                    <path d="M60 48h6l8 8H60z" />
+                    <g class="ani__wheel">
+                      <circle cx="24" cy="66" r="8" />
+                      <path d="M24 60v12M18 66h12" />
+                    </g>
+                    <g class="ani__wheel">
+                      <circle cx="68" cy="66" r="8" />
+                      <path d="M68 60v12M62 66h12" />
+                    </g>
+                  </g>
+                  <path class="ani__road" d="M2 82h92" /></svg
               ></span>
               <h3 data-i18n="ind2.title"></h3>
               <p data-i18n="ind2.text"></p>
             </li>
-            <li class="card" data-tint="deploy">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-cross" /></svg
+            <li class="ind__item" data-tint="deploy">
+              <span class="ind__icon"
+                ><svg class="ani" viewBox="0 0 96 96" aria-hidden="true">
+                  <path class="ani__cross" d="M38 12h20v26h26v20H58v26H38V58H12V38h26z" />
+                  <path
+                    class="ani__beat"
+                    pathLength="100"
+                    d="M4 48h22l6-10 8 22 8-30 7 24 4-6h33"
+                  /></svg
               ></span>
               <h3 data-i18n="ind3.title"></h3>
               <p data-i18n="ind3.text"></p>
             </li>
-            <li class="card" data-tint="deploy">
-              <span class="card__icon"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-laptop" /></svg
+            <li class="ind__item" data-tint="deploy">
+              <span class="ind__icon"
+                ><svg class="ani" viewBox="0 0 96 96" aria-hidden="true">
+                  <rect x="16" y="16" width="64" height="46" rx="4" />
+                  <path d="M6 72h84l-5 8H11z" />
+                  <path class="ani__code ani__code--1" pathLength="100" d="M26 30h26" />
+                  <path class="ani__code ani__code--2" pathLength="100" d="M26 40h40" />
+                  <path class="ani__code ani__code--3" pathLength="100" d="M26 50h18" />
+                  <rect class="ani__caret" x="48" y="45" width="3" height="10" rx="1" /></svg
               ></span>
               <h3 data-i18n="ind4.title"></h3>
               <p data-i18n="ind4.text"></p>

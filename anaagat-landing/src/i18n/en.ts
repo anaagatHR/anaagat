@@ -69,6 +69,22 @@ export const en = {
 
   'services.label': 'Services',
   'services.title': 'Everything between the offer letter and the final settlement.',
+  // Tile chips: what each service covers, in the words of its paragraph.
+  'svc1.c1': 'Sourcing',
+  'svc1.c2': 'Screening',
+  'svc1.c3': 'Interviews',
+  'svc1.c4': 'Offers',
+  'svc2.c1': 'Contract',
+  'svc2.c2': 'Temporary',
+  'svc2.c3': 'On our rolls',
+  'svc3.c1': 'Skilled',
+  'svc3.c2': 'Semi-skilled',
+  'svc3.c3': 'Unskilled',
+  'svc3.c4': 'Replacements',
+  'svc4.c1': 'Salary',
+  'svc4.c2': 'Payslips',
+  'svc4.c3': 'Deductions',
+  'svc4.c4': 'F&F',
   'svc1.title': 'Recruitment',
   'svc1.tag': 'via RecruitKr',
   'svc1.text':

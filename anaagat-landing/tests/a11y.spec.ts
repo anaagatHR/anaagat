@@ -20,7 +20,8 @@ for (const path of ['/', '/privacy.html']) {
         if (lang === 'hi') await expect(page.locator('h1')).toContainText(/[ऀ-ॿ]/);
         // Let the hero's opening finish: text that is still fading in would fail contrast.
         await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 10_000 });
-        const { violations } = await new AxeBuilder({ page }).analyze();
+        // The dot icons are aria-hidden decoration, about 800 circles: scanning them only costs time.
+        const { violations } = await new AxeBuilder({ page }).exclude('.dots').analyze();
         expect(
           violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
         ).toEqual([]);

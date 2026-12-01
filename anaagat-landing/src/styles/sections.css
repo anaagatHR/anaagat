@@ -592,38 +592,268 @@ html:not(.has-story) .hero__point,
   color: var(--text-2);
 }
 
-/* Services */
-@media (min-width: 640px) {
-  .cards--services {
-    grid-template-columns: repeat(6, 1fr);
+/* Services: an index of five rows, one open at a time. No boxes: hairlines and large type, and on
+   wide screens a stage on the right where the open service's dots gather (creature.ts). Without
+   JavaScript it is a plain list with every row open; services.ts adds "svc--live". */
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+.svc {
+  list-style: none;
+}
+.svc__item {
+  border-top: 1px solid var(--line);
+}
+.svc__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.svc__tab {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  width: 100%;
+  padding: 22px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.svc__no {
+  flex: none;
+  width: 2.25em;
+  color: var(--tint);
+}
+.svc__name {
+  font: var(--w-headline) clamp(1.75rem, 3.4vw, 3rem) / 1.12 var(--font-headline);
+  letter-spacing: var(--ls-headline);
+  transition: color 0.3s;
+}
+.svc__body {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  --dots: 72px;
+}
+.svc__body > p {
+  max-width: 52ch;
+  color: var(--text-2);
+}
+/* Space inside the open row. Margins, not padding, so a closed row can shrink to nothing. */
+.svc__body > :first-child {
+  margin-top: 12px;
+}
+.svc__body > :last-child {
+  margin-bottom: 28px;
+}
+.svc__body .card__link {
+  margin-top: 0;
+}
+
+/* Live: closed rows dim and fold away; the open row carries a line in its colour. */
+.svc--live .svc__item:not(.is-open) .svc__name {
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+}
+.svc--live .svc__tab:hover .svc__name {
+  color: var(--text);
+}
+/* The line under the open row. While the rows advance by themselves it fills (--p, creature.ts). */
+.svc--live .svc__tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--tint);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.svc--live .is-open .svc__tab::after {
+  transform: scaleX(var(--p, 1));
+}
+.svc--live .svc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+.svc--live .is-open .svc__panel {
+  grid-template-rows: 1fr;
+}
+.svc--live .svc__body {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+.svc--live .is-open .svc__body {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (min-width: 1024px) {
+  /* The rows keep the left; every panel lies on the stage at the right, and only the open one shows. */
+  .svc--live {
+    --stage: 38%;
+    --icon: 260px;
+    --glow: var(--tint, transparent);
+    position: relative;
+    min-height: 540px;
+    padding-right: calc(var(--stage) + 72px);
+    transition: --glow 0.6s;
   }
-  .cards--services > li {
-    grid-column: span 3;
+  /* A soft light in the open service's colour, behind its icon. */
+  .svc--live::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: calc(100% - var(--stage) - 60px);
+    width: calc(var(--icon) + 120px);
+    height: calc(var(--icon) + 120px);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--glow) 20%, transparent),
+      transparent
+    );
+    pointer-events: none;
   }
-  .cards--services > li:last-child {
-    grid-column: span 6;
+  .svc--live .svc__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+    width: var(--stage);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s,
+      visibility 0s 0.35s;
   }
-  .cards--industries {
-    grid-template-columns: repeat(2, 1fr);
+  .svc--live .is-open .svc__panel {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .svc--live .svc__body {
+    overflow: visible;
+    visibility: inherit;
+    gap: 18px;
+    --dots: var(--icon);
+  }
+  .svc--live .svc__body .dots {
+    margin-block: 0 8px;
+  }
+  /* The live icon sits exactly over the static one, with 56px of room all round for the dots to
+     burst into (PAD in creature.ts). */
+  .svc__creature {
+    position: absolute;
+    top: -56px;
+    left: calc(100% - var(--stage) - 56px);
+    width: calc(var(--icon) + 112px);
+    height: calc(var(--icon) + 112px);
+    pointer-events: none;
+  }
+  .svc--creature .svc__body .dots {
+    visibility: hidden;
   }
 }
-@media (min-width: 1024px) {
-  .cards--services > li:nth-child(n + 3) {
-    grid-column: span 2;
-  }
-  .cards--industries {
-    grid-template-columns: repeat(4, 1fr);
+@media (max-width: 1023px) {
+  .svc__creature {
+    display: none;
   }
 }
 
-/* Industries: the icon is quiet until the card is hovered or focused. */
-.cards--industries .card__icon {
-  background: color-mix(in srgb, var(--text) 6%, transparent);
+/* Industries: four open columns, no boxes, each under an animated line icon (inline SVG in
+   index.html; the movement is in motion.css and runs only with motion on). */
+.ind {
+  display: grid;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.ind__item {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.ind__icon {
+  --ani: 76px;
+  display: block;
+}
+.ani {
+  display: block;
+  width: var(--ani);
+  height: var(--ani);
+  overflow: visible; /* the factory's smoke rises out of the box */
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Solid parts: smoke and lit windows in the tint, the caret in the accent. */
+.ani__puff,
+.ani__win {
+  fill: var(--tint);
+  stroke: none;
+}
+.ani__puff {
+  opacity: 0.5;
+}
+.ani__caret {
+  fill: var(--accent);
+  stroke: none;
+}
+/* Wheels are filled with the page colour, so the truck's body does not show through them. */
+.ani__wheel circle {
+  fill: var(--bg);
+}
+.ani__road {
+  stroke-dasharray: 10 8;
+}
+/* The heartbeat and the first and last lines of code are drawn in the text colour. */
+.ani__beat,
+.ani__code--1,
+.ani__code--3 {
+  stroke: var(--text);
+}
+.ind__item h3 {
+  font: var(--w-headline) clamp(1.5rem, 2.2vw, 2rem) / 1.15 var(--font-headline);
+  letter-spacing: var(--ls-headline);
+}
+.ind__item p {
+  max-width: 38ch;
   color: var(--text-2);
 }
-.cards--industries .card:hover .card__icon {
-  background: color-mix(in srgb, var(--tint) 14%, transparent);
-  color: var(--tint);
+@media (min-width: 640px) {
+  .ind {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .ind {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 0;
+    border-top: 0;
+  }
+  .ind__item {
+    padding: 8px 28px 36px;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+  .ind__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .ind__icon {
+    --ani: 112px;
+    margin-bottom: 16px;
+  }
 }
 
 /* One partner: four plates that later compress into one slab. */
@@ -710,6 +940,14 @@ html:not(.has-story) .hero__point,
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--text);
+}
+/* Each page carries its chapter's dot icon, opposite the label. */
+.plate .dots {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44%;
+  height: 44%;
 }
 /* Each page's shadow, lying just above the page below; it deepens as the stack opens. */
 .plate::after {

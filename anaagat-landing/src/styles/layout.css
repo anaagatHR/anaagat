@@ -174,12 +174,36 @@
 /* Footer. The layout follows a pattern from the footer.design gallery (Lantern's footer): a closing
    line with one button, labelled link columns, then the name as wide as the page. */
 .footer {
+  position: relative;
+  overflow: clip;
   padding-block: clamp(56px, 8vw, 96px) 28px;
   border-top: 1px solid var(--line);
   color: var(--text-2);
   font-size: 0.9375rem;
 }
+/* A low ember glow along the bottom edge, in the accent colour. With motion on it breathes. */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 62%;
+  background: radial-gradient(
+    60% 100% at 50% 100%,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+[data-motion='on'] .footer::before {
+  animation: ember 7s ease-in-out infinite;
+}
+@keyframes ember {
+  50% {
+    opacity: 0.5;
+  }
+}
 .footer__in {
+  position: relative; /* above the glow */
   container-type: inline-size; /* the big name is sized in cqi */
 }
 .footer__cta {

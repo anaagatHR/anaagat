@@ -25,7 +25,7 @@ export function stack(): void {
     .to(el, { '--k': open, '--turn': '0deg', duration: 0.2, ease: 'power1.inOut' })
     .fromTo(el.querySelector('.plate--slab'), { opacity: 1 }, { opacity: 0, duration: 0.15 }, 0.08)
     .fromTo(
-      el.querySelectorAll('.plate:not(.plate--slab) span'),
+      el.querySelectorAll('.plate:not(.plate--slab) > *'),
       { opacity: 0 },
       { opacity: 1, duration: 0.3 },
       0.18,

@@ -193,6 +193,79 @@ test('reduced motion: nothing pins and nothing moves', async ({ page }) => {
   ).toBe('1.3');
 });
 
+test('services: one row is open, the rows advance by themselves, and a choice stops that', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?tier=none');
+  const rows = page.locator('.svc__item');
+  const open = page.locator('.svc__item.is-open');
+  await expect(rows).toHaveCount(5);
+  await expect(open).toHaveCount(1);
+  await expect(rows.first()).toHaveClass(/is-open/);
+  await expect(rows.first().locator('.svc__tab')).toHaveAttribute('aria-expanded', 'true');
+  await expect(rows.nth(1).locator('.svc__body')).toBeHidden();
+
+  // On screen, the live icon draws and the next row opens without anyone touching it.
+  await page.locator('.svc').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await page.mouse.move(5, 5);
+  const creature = page.locator('.svc__creature');
+  await expect(creature).toBeVisible();
+  await expect
+    .poll(() =>
+      creature.evaluate((el: HTMLCanvasElement) => {
+        const { data } = el.getContext('2d')!.getImageData(0, 0, el.width, el.height);
+        return data.some((value, i) => i % 4 === 3 && value > 0);
+      }),
+    )
+    .toBe(true);
+  await expect(rows.nth(1)).toHaveClass(/is-open/, { timeout: 8000 });
+
+  // A click opens that row and ends the cycle.
+  await rows.nth(3).locator('.svc__tab').click();
+  await expect(open).toHaveCount(1);
+  await expect(rows.nth(3)).toHaveClass(/is-open/);
+  await expect(rows.nth(3).locator('.svc__body p')).toBeVisible();
+  await expect(rows.nth(1).locator('.svc__tab')).toHaveAttribute('aria-expanded', 'false');
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(5500);
+  await expect(rows.nth(3)).toHaveClass(/is-open/);
+});
+
+test('industries: each column has a line icon, and with motion on the icons move', async ({
+  page,
+}) => {
+  await page.goto('/?tier=none');
+  await expect(page.locator('.ind__item')).toHaveCount(4);
+  await expect(page.locator('.ind__icon .ani')).toHaveCount(4);
+  await page.locator('.ind').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('.ind__icon .ani').first()).toBeVisible();
+  // One moving part from each icon: smoke, a wheel, the heartbeat, a line of code.
+  for (const part of ['.ani__puff', '.ani__wheel', '.ani__beat', '.ani__code--1']) {
+    await expect(page.locator(part).first()).not.toHaveCSS('animation-name', 'none');
+  }
+
+  // Motion off: the same drawings, still.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.ind__icon .ani')).toHaveCount(4);
+  await expect(page.locator('.ani__wheel').first()).toHaveCSS('animation-name', 'none');
+});
+
+test('services on a phone: rows open on a tap, with no live canvas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?tier=none');
+  const rows = page.locator('.svc__item');
+  await expect(page.locator('.svc__creature')).toBeHidden();
+  await expect(rows.first().locator('.svc__body p')).toBeVisible();
+  await rows.nth(2).locator('.svc__tab').click();
+  await expect(rows.nth(2).locator('.svc__body p')).toBeVisible();
+  await expect(rows.first().locator('.svc__body')).toBeHidden();
+  // Nothing advances by itself here: the page must not move under a reader's thumb.
+  await page.waitForTimeout(5500);
+  await expect(rows.nth(2)).toHaveClass(/is-open/);
+});
+
 test('the stack arrives closed and opens into four pages as it scrolls in', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?tier=none'); // no pinned story: the stack is a short scroll away

@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { counters } from './motion/counters';
+import { creature } from './motion/creature';
 import { startLenis } from './motion/lenis';
 import { magnetic, spotlight } from './motion/magnetic';
 import { marquee } from './motion/marquee';
@@ -15,6 +16,7 @@ import { initLang } from './ui/lang';
 import { initMotionToggle } from './ui/motionToggle';
 import { initHeader, initNav } from './ui/nav';
 import { initOpenStatus } from './ui/openStatus';
+import { initServices } from './ui/services';
 import { initTheme } from './ui/theme';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -53,6 +55,7 @@ function motionOn(): () => void {
   });
   marquee(signal);
   magnetic(signal);
+  creature(signal);
 
   const finishIntro = heroIntro();
   const tale = root.classList.contains('has-story') ? story(signal) : null;
@@ -179,6 +182,7 @@ initNav();
 initHeader();
 initOpenStatus();
 initForm();
+initServices();
 spotlight();
 initMotionToggle(restart);
 // A saved Hindi choice loads its dictionary first, so the headline is split in the language it shows.

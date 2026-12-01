@@ -193,15 +193,20 @@
     opacity: 1;
   }
 }
-.card__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+/* Dot-matrix icons (src/ui/dots.ts): the hero's particles at rest. */
+.dots {
+  display: block;
+  flex: none;
+  width: var(--dots, 64px);
+  height: var(--dots, 64px);
+  overflow: visible; /* the dots fly in from outside the box */
+  fill: var(--tint, currentColor);
+}
+.dots .o {
+  fill: var(--text);
+}
+.card > .dots {
   margin-bottom: 12px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--tint) 14%, transparent);
-  color: var(--tint);
 }
 .card__tag {
   display: inline-block;
