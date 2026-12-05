@@ -17,6 +17,10 @@ SESSION_SECRET=
 # Shared secret between the daily cron Worker and /api/generate (set the same value on the Worker).
 CRON_SECRET=
 
+# Quote form: the secret sent with each enquiry to RecruitKr OS (the same value as ANAAGAT_INTAKE_SECRET on the OS server).
+# Empty = enquiries are still saved here (D1 table quotes) and go to the OS once it is set.
+OS_INTAKE_SECRET=
+
 # Blog AI. Default: Claude via the Anthropic API.
 AI_PROVIDER=anthropic
 AI_API_KEY=

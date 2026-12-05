@@ -37,7 +37,7 @@ export const site = {
       'https://www.google.com/maps/search/?api=1&query=7%2F357+Sector+7+Malviya+Nagar+Jaipur+302017',
   },
   recruitkrUrl: 'https://recruitkr.com', // confirm
-  form: { endpoint: '' }, // POST JSON endpoint; empty = show configured-error state
+  form: { endpoint: '/api/quote' }, // POST JSON endpoint (functions/api/quote.js); empty = show configured-error state
   showLabourCodesNote: false, // set true after confirming copy
   stats: [
     {

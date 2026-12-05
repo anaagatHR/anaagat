@@ -8,6 +8,65 @@ import { pagePath } from '../lib/content.js';
 import { parsePost } from '../lib/ai.js';
 import { slugify } from '../lib/blog.js';
 import { addKeys, simpleInner } from '../tools/add-edit-keys.mjs';
+import { parseQuote } from '../lib/quote.js';
+import { onRequestPost, sendToOs } from '../functions/api/quote.js';
+
+// A stand-in for the D1 table `quotes`, enough for the three statements quote.js runs.
+function fakeDb(rows = []) {
+  const run = (sql, args) => {
+    if (sql.startsWith('SELECT COUNT')) return { n: rows.filter((r) => r.ip === args[0] && r.created_at > args[1]).length };
+    if (sql.startsWith('INSERT')) rows.push({ id: args[0], data: args[1], ip: args[2], created_at: args[3], synced_at: null });
+    if (sql.startsWith('UPDATE')) rows.find((r) => r.id === args[1]).synced_at = args[0];
+    if (sql.startsWith('SELECT id')) return { results: rows.filter((r) => !r.synced_at) };
+    return {};
+  };
+  return { rows, prepare: (sql) => ({ bind: (...args) => ({ first: async () => run(sql, args), run: async () => run(sql, args) }), all: async () => run(sql, []) }) };
+}
+const QUOTE = { services: ['staffing', 'nonsense'], company: ' Acme ', name: 'Asha', email: 'Asha@Acme.example', phone: '+91 98765 43210', headcount: '26–100', message: 'x'.repeat(900), consent: 'yes', lang: 'hi' };
+const post = (body) => new Request('https://anaagathr.com/api/quote', { method: 'POST', headers: { origin: 'https://anaagathr.com', 'cf-connecting-ip': '1.2.3.4' }, body: JSON.stringify(body) });
+
+test('quote form: the server checks what the page checks, and trims what it keeps', () => {
+  const q = parseQuote(QUOTE);
+  assert.deepEqual([q.services, q.company, q.email, q.lang, q.message.length], [['staffing'], 'Acme', 'asha@acme.example', 'hi', 500]);
+  for (const bad of [{ services: [] }, { company: '' }, { email: 'asha' }, { phone: '12345' }, { consent: undefined }, { name: 7 }]) {
+    assert.equal(parseQuote({ ...QUOTE, ...bad }), null);
+  }
+  assert.equal(parseQuote(null), null);
+});
+
+test('quote form: an enquiry is saved first, then handed to the OS, and waits when the OS is down', async (t) => {
+  const DB = fakeDb();
+  const pending = [];
+  const env = { DB, OS_INTAKE_URL: 'https://primary.example/q, https://standby.example/q', OS_INTAKE_SECRET: 's3cret' };
+  const ctx = (body) => ({ request: post(body), env, waitUntil: (p) => pending.push(p) });
+  const calls = [];
+  let up = false;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    calls.push([url, init.headers['x-intake-secret'], JSON.parse(init.body)]);
+    return new Response('{}', { status: up && url.includes('standby') ? 200 : 503 });
+  });
+
+  assert.equal((await onRequestPost(ctx({ ...QUOTE, website: 'http://spam' }))).status, 200); // honeypot: looks fine, keeps nothing
+  assert.equal((await onRequestPost(ctx({ ...QUOTE, phone: 'x' }))).status, 400);
+  assert.equal(DB.rows.length, 0);
+
+  assert.equal((await onRequestPost(ctx(QUOTE))).status, 200); // the OS is down: the visitor still gets a yes
+  await Promise.all(pending);
+  assert.equal(DB.rows.length, 1);
+  assert.equal(DB.rows[0].synced_at, null);
+  assert.deepEqual(calls.map((c) => c[0]), ['https://primary.example/q', 'https://standby.example/q']);
+
+  up = true; // the next run sends what was left, with the row's own id and the secret
+  await sendToOs(env);
+  assert.ok(DB.rows[0].synced_at);
+  assert.deepEqual([calls.at(-1)[1], calls.at(-1)[2].id, calls.at(-1)[2].company], ['s3cret', DB.rows[0].id, 'Acme']);
+  const sent = calls.length;
+  await sendToOs(env); // nothing left to send
+  assert.equal(calls.length, sent);
+
+  for (let i = 0; i < 4; i++) assert.equal((await onRequestPost(ctx(QUOTE))).status, 200);
+  assert.equal((await onRequestPost(ctx(QUOTE))).status, 429); // the sixth from one address inside ten minutes
+});
 
 test('sanitizer keeps formatting and strips everything dangerous', () => {
   assert.equal(cleanInline('Hi <b onclick="x()">there</b><script>alert(1)</script>'), 'Hi <b>there</b>');

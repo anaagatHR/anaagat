@@ -37,13 +37,13 @@ npm test                            # unit tests (sanitizer, sessions, sign-in r
    npx wrangler kv namespace create CONTENT      # copy the id into wrangler.toml
    npx wrangler d1 create anaagat                # copy the database_id into wrangler.toml
    npx wrangler r2 bucket create anaagat-media
-   npm run db:remote                             # create the blog table
+   npm run db:remote                             # create the tables (blog posts, quote-form enquiries); safe to run again
    ```
 2. **Create the Pages project**: Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git > `anaagatHR/anaagat`.
    Framework preset: *None*. Build command: `npm run build`. Build output directory: `site` (read from `wrangler.toml`).
    The KV, D1 and R2 bindings are read from `wrangler.toml`.
 3. **Add the secrets** (Pages project > Settings > Variables and Secrets), using `.dev.vars.example` as the list:
-   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ALLOWED_DOMAINS`, `ADMIN_EMAILS` (optional), `SESSION_SECRET`, `CRON_SECRET`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` (optional).
+   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ALLOWED_DOMAINS`, `ADMIN_EMAILS` (optional), `SESSION_SECRET`, `CRON_SECRET`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` (optional), `OS_INTAKE_SECRET` (see "The quote form" below).
 4. **Google sign-in**: Google Cloud Console > APIs & Services > Credentials > *Create OAuth client ID* > Web application.
    Authorised redirect URI: `https://anaagathr.com/auth/callback`. Set the consent screen to *Internal* if you use Google Workspace.
    `ALLOWED_DOMAINS` is your Workspace domain (every account on it can sign in). Put individual extra addresses in `ADMIN_EMAILS`.
@@ -54,6 +54,18 @@ npm test                            # unit tests (sanitizer, sessions, sign-in r
    npx wrangler deploy
    npx wrangler secret put CRON_SECRET          # the same value as on the Pages project
    ```
+
+## The quote form
+
+"Get a quote" on the home page posts to `/api/quote` (`functions/api/quote.js`):
+
+1. The fields are checked again on the server (`lib/quote.js`, the same rules as the page), with a limit of 5 enquiries per address in 10 minutes.
+2. The enquiry is saved in the D1 table `quotes`. This is the copy that can't be lost.
+3. It is then sent to RecruitKr OS (`OS_INTAKE_URL` in `wrangler.toml`: the office server, then its standby), where the team works it under **Anaagat > Enquiries**. Whatever the OS did not confirm is sent again with the next enquiry.
+
+To switch on step 3, pick one long random string and set it in two places: `OS_INTAKE_SECRET` on this Pages project, and `ANAAGAT_INTAKE_SECRET` on every RecruitKr OS server. Until then enquiries wait in `quotes`, and the visitor still sees the thank-you.
+
+To see what is waiting: `npx wrangler d1 execute anaagat --remote --command "SELECT created_at, data FROM quotes WHERE synced_at IS NULL"`.
 
 ## The blog AI
 

@@ -19,13 +19,13 @@ Deploy the `dist/` folder to any static host.
 
 Everything lives in `src/config/site.ts`.
 
-| Field                 | What to do                                                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `form.endpoint`       | URL that accepts `POST` with a JSON body. **While it is empty the quote form shows its error state** (with call and WhatsApp buttons) on every submit. |
-| `stats[].value`       | Real numbers only. A stat with `null` is hidden; if all four are `null` the whole strip is left out of the page.                                       |
-| `recruitkrUrl`        | Confirm the RecruitKr address.                                                                                                                         |
-| `showLabourCodesNote` | Set `true` once the Labour Codes line in the compliance section is approved.                                                                           |
-| phone, hours, address | Used by the header, contact section, open-now badge and the JSON-LD.                                                                                   |
+| Field                 | What to do                                                                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `form.endpoint`       | URL that accepts `POST` with a JSON body: `/api/quote`, the Pages Function in the repo root (see "The quote form" in the root README). It does not exist under `npm run dev` or `npm run preview`, so there the form shows its error state. |
+| `stats[].value`       | Real numbers only. A stat with `null` is hidden; if all four are `null` the whole strip is left out of the page.                                                                                                                            |
+| `recruitkrUrl`        | Confirm the RecruitKr address.                                                                                                                                                                                                              |
+| `showLabourCodesNote` | Set `true` once the Labour Codes line in the compliance section is approved.                                                                                                                                                                |
+| phone, hours, address | Used by the header, contact section, open-now badge and the JSON-LD.                                                                                                                                                                        |
 
 The form posts: `lang`, `services[]`, `headcount`, `industry`, `company`, `city`, `message`, `name`,
 `email`, `phone`, `consent`.

@@ -8,6 +8,9 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 SITE_URL = "https://anaagathr.com"
+# Where quote-form enquiries are handed to RecruitKr OS: the office server, then its standby.
+# The secret that goes with it (OS_INTAKE_SECRET) is set in the Pages dashboard.
+OS_INTAKE_URL = "https://os-api.recruitkr.com/api/public/anaagat-quote,https://recruitkr-business.onrender.com/api/public/anaagat-quote"
 
 # Page edits from the inline editor. Create with: npx wrangler kv namespace create CONTENT
 [[kv_namespaces]]
