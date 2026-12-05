@@ -205,6 +205,17 @@ export const en = {
   'footer.recruitkr': 'Recruitment services via RecruitKr',
   'footer.privacy': 'Privacy notice',
 
+  'nf.metaTitle': 'Page not found — Anaagat Humanpower',
+  'nf.metaDescription':
+    'This page does not exist. Find Anaagat Humanpower’s staffing, payroll and compliance services from the home page.',
+  'nf.label': 'Error 404',
+  'nf.title': 'This page isn’t on our payroll.',
+  'nf.body': 'The link may be old or mistyped. Everything we do is one click away.',
+  'nf.home': 'Back to the home page',
+  'nf.services': 'Our services',
+  'nf.blog': 'Blog',
+  'nf.contact': 'Contact us',
+
   'pv.metaTitle': 'Privacy notice — Anaagat Humanpower',
   'pv.metaDescription':
     'What the Anaagat Humanpower quote form collects, why we collect it, how long we keep it and how to reach us.',

@@ -1,6 +1,6 @@
 # Anaagat Humanpower
 
-> Anaagat Humanpower is a workforce services company in Jaipur, Rajasthan, India, and the parent company of the recruitment brand RecruitKr. It runs payroll, statutory compliance (PF, ESIC, PT, LWF, minimum wages, bonus, gratuity, CLRA), staffing, manpower services and workforce deployment for businesses and training centres, with one team covering hiring, deployment, pay and compliance. Motto: "Worshiping Work".
+> Anaagat Humanpower is a workforce services company in Jaipur, Rajasthan, India, and the parent company of the recruitment brand RecruitKr. It runs payroll, statutory compliance (PF, ESIC, PT, LWF, minimum wages, bonus, gratuity, CLRA), staffing, manpower services and workforce deployment for businesses and training centres, with one team covering hiring, deployment, pay and compliance. Tagline: "Working Together".
 
 Key facts:
 - Serves industries including manufacturing, warehousing and logistics, facility management, retail and e-commerce, construction, hospitality, healthcare, and corporate and IT.
@@ -12,13 +12,14 @@ Key facts:
 
 ## Main pages
 
-- [Home](https://anaagathr.com/): services, industries, training centres, how we work, founder, and the quote form
-- [हिंदी होम (Hindi home page)](https://anaagathr.com/hi/): the same services, industries and contact details in Hindi
+- [Home](https://anaagathr.com/): services, how it works in four steps, industries, compliance, the quote form and contact details
+- [हिंदी होम (Hindi home page)](https://anaagathr.com/?lang=hi): the same page in Hindi
+- [Quote form](https://anaagathr.com/#quote): services, headcount, industry and contact details
 - [Blog](https://anaagathr.com/blog): daily notes on hiring, labour law and the industries Anaagat staffs, written with AI assistance from cited news sources and reviewed by the team
 
 ## Policies
 
-- [Privacy policy](https://anaagathr.com/privacy): data handling under India's Digital Personal Data Protection Act, 2023
+- [Privacy notice](https://anaagathr.com/privacy): what the quote form collects, why, and how long it is kept
 - [Terms and conditions](https://anaagathr.com/terms)
 
 ## Optional

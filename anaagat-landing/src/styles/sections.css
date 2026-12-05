@@ -1159,3 +1159,49 @@ html:not(.has-story) .hero__point,
 .back .icon {
   rotate: 180deg;
 }
+
+/* 404: the digits in dot-matrix art (dots.ts), the zero in the accent. */
+.nf {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--header-h));
+}
+.nf__in {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.nf__code {
+  --dots: clamp(84px, 17vw, 160px);
+  display: flex;
+  gap: clamp(6px, 1.6vw, 18px);
+  margin-bottom: clamp(16px, 4vw, 40px);
+}
+.nf__code .dots {
+  --tint: var(--heading);
+}
+.nf__code .dots:nth-child(2) {
+  --tint: var(--accent);
+}
+.nf h1 {
+  max-width: 12em;
+}
+.nf__body {
+  max-width: 46ch;
+  color: var(--text-2);
+}
+.nf .cta-row {
+  margin-top: 16px;
+}
+.nf__links {
+  display: flex;
+  gap: 8px 24px;
+  margin-top: 8px;
+}
+.nf__links a {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--accent-text);
+  font-weight: 500;
+}

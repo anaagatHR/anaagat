@@ -2,6 +2,33 @@
 // the card's tint and 'o' a dot in the text colour. vite.config.ts builds them into the HTML, so
 // they are there without JavaScript. The services stage draws the same art live (creature.ts).
 export const DOT_ART: Record<string, string[]> = {
+  // The 404 page's digits.
+  four: [
+    '......##...',
+    '.....###...',
+    '....####...',
+    '...##.##...',
+    '..##..##...',
+    '.##...##...',
+    '.########..',
+    '......##...',
+    '......##...',
+    '......##...',
+    '...........',
+  ],
+  zero: [
+    '...#####...',
+    '..##...##..',
+    '.##.....##.',
+    '.##.....##.',
+    '.##.....##.',
+    '.##.....##.',
+    '.##.....##.',
+    '.##.....##.',
+    '..##...##..',
+    '...#####...',
+    '...........',
+  ],
   recruit: [
     '..###......',
     '.#####..o..',

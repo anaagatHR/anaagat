@@ -114,6 +114,7 @@ export default defineConfig({
     target: 'es2022',
     // The lazy three.js chunk is about 535 kB (135 kB gzipped), inside its 170 kB gzip budget.
     chunkSizeWarningLimit: 600,
-    rollupOptions: { input: ['index.html', 'privacy.html'] },
+    sourcemap: false, // never ship source maps to the public site
+    rollupOptions: { input: ['index.html', 'privacy.html', '404.html'] },
   },
 });

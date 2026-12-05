@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/privacy.html']) {
+for (const path of ['/', '/privacy.html', '/404.html']) {
   for (const theme of ['light', 'dark'] as const) {
     for (const lang of ['en', 'hi'] as const) {
       test(`axe: ${path} ${theme} ${lang}`, async ({ page, browserName }) => {
