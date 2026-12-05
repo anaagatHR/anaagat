@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { site } from './src/config/site';
 import { en } from './src/i18n/en';
@@ -23,6 +24,13 @@ function t(key: string): string {
 // - "has-story": the hero will pin and play the scroll story (home page, motion on, WebGL2 there)
 // If the app script never arrives, intro and story are dropped after 4s and the plain page shows.
 const BOOT = `<script>(function(){var d=document.documentElement,c=d.classList,n=navigator.connection,t,l,m,v;try{t=localStorage.getItem("theme");l=localStorage.getItem("lang");m=localStorage.getItem("motion");v=sessionStorage.getItem("seen")}catch(e){}if(/[?&]lang=hi/.test(location.search))l="hi";if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;c.add("js");if(l==="hi")d.lang="hi";if(m!=="on"&&m!=="off")m=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on";d.dataset.motion=m;if(m==="on"&&d.dataset.page==="home"){if(!v)c.add("intro");if(window.WebGL2RenderingContext&&!/[?&]tier=none/.test(location.search)&&!(n&&n.saveData&&/2g/.test(n.effectiveType)))c.add("has-story");setTimeout(function(){if(!("ready" in d.dataset))c.remove("intro","has-story")},4000)}})()</script>`;
+
+// The header logo: one path in the sprite, drawn wherever <!--logo--> stands. "slice" anchored left
+// lets CSS narrow the box to show only the A on small screens.
+const LOGO = readFileSync(new URL('./public/brand/logo-horizontal.svg', import.meta.url), 'utf8');
+const LOGO_BOX = /viewBox="([^"]+)"/.exec(LOGO)?.[1];
+const LOGO_D = / d="([^"]+)"/.exec(LOGO)?.[1];
+if (!LOGO_BOX || !LOGO_D) throw new Error('brand/logo-horizontal.svg: no viewBox or path');
 
 const DAY = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
@@ -67,6 +75,11 @@ function staticContent(): Plugin {
       handler(html) {
         return html
           .replace('<!--boot-->', BOOT)
+          .replace('<!--logo-path-->', `<path id="logo" fill-rule="evenodd" d="${LOGO_D}" />`)
+          .replace(
+            /<!--logo-->/g,
+            `<svg class="wordmark__logo" viewBox="${LOGO_BOX}" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><use href="#logo" /></svg>`,
+          )
           .replace('<!--jsonld-->', jsonLd())
           .replace('<!--poster-->', posterSvg())
           .replace('<!--stats-->', statsHtml('en'))

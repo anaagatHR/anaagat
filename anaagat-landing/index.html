@@ -8,8 +8,8 @@
     <meta name="description" data-i18n-attr="content:meta.description" />
     <link rel="canonical" href="{{site.url}}/" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0B1F66" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#061033" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="{{site.name}}" />
     <meta property="og:url" content="{{site.url}}/" />
@@ -20,7 +20,10 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link
       rel="preload"
       as="font"
@@ -43,6 +46,7 @@
     <a class="skip" href="#main" data-i18n="skip"></a>
 
     <svg class="sprite" aria-hidden="true" focusable="false">
+      <!--logo-path-->
       <symbol id="i-arrow" viewBox="0 0 24 24">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </symbol>
@@ -104,8 +108,8 @@
     <header class="header" id="top">
       <div class="container header__in">
         <a class="wordmark" href="#top">
-          <span class="wordmark__dot" aria-hidden="true"></span>
-          <span class="wordmark__text" data-i18n="brand.name"></span>
+          <!--logo-->
+          <span class="sr-only" data-i18n="brand.name"></span>
         </a>
         <nav class="nav" data-i18n-attr="aria-label:nav.label">
           <a href="#services" data-i18n="nav.services"></a>
@@ -171,8 +175,8 @@
     <dialog class="menu" id="menu" data-lenis-prevent data-i18n-attr="aria-label:nav.menu">
       <div class="menu__top">
         <span class="wordmark">
-          <span class="wordmark__dot" aria-hidden="true"></span>
-          <span data-i18n="brand.name"></span>
+          <!--logo-->
+          <span class="sr-only" data-i18n="brand.name"></span>
         </span>
         <button type="button" class="icon-btn" data-close data-i18n-attr="aria-label:nav.close">
           <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>

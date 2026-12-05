@@ -32,8 +32,8 @@ The form posts: `lang`, `services[]`, `headcount`, `industry`, `company`, `city`
 
 Text is in `src/i18n/en.ts` and `src/i18n/hi.ts`. **Have a native speaker review the Hindi before launch.**
 
-After changing the hero copy or colours, refresh the share image: `npm run preview` in one terminal,
-`npm run og` in another (writes `public/og-image.jpg`).
+Brand files (logos in `public/brand/`, favicons, app icons, `public/og-image.jpg`) all come from
+`scripts/brand-assets.mjs`. Its header lists the tools it needs; they are not project dependencies.
 
 ## How the hero decides what to show
 

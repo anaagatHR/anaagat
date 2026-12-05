@@ -55,23 +55,21 @@
   margin-left: auto;
 }
 
+/* The logo (brand/logo-horizontal.svg, inlined at build by vite.config.ts) in the heading colour:
+   navy on light, near-white on dark. The name stays as text for screen readers. */
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   margin: 0;
-  font: var(--w-display) 1.0625rem/1.1 var(--font-display);
-  letter-spacing: var(--ls-h3);
-  color: var(--text);
+  color: var(--heading);
   text-decoration: none;
 }
-.wordmark__dot {
+.wordmark__logo {
+  display: block;
   flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  width: 190px; /* 40px tall at the lockup's 4.76:1 */
+  height: 40px;
+  fill: currentColor;
 }
 
 .nav {
@@ -122,9 +120,9 @@
   }
 }
 @media (max-width: 479px) {
-  /* Two-line wordmark so the toggles and the menu button still fit at 360px. */
-  .wordmark__text {
-    width: min-content;
+  /* Just the A (the SVG slices to its left edge), so the toggles and menu button fit at 360px. */
+  .wordmark__logo {
+    width: 40px;
   }
 }
 
@@ -178,10 +176,11 @@
   overflow: clip;
   padding-block: clamp(56px, 8vw, 96px) 28px;
   border-top: 1px solid var(--line);
+  background: var(--brand-navy-900);
   color: var(--text-2);
   font-size: 0.9375rem;
 }
-/* A low ember glow along the bottom edge, in the accent colour. With motion on it breathes. */
+/* A low glow along the bottom edge, in the accent blue. With motion on it breathes. */
 .footer::before {
   content: '';
   position: absolute;

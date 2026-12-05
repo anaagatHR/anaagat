@@ -34,6 +34,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  color: var(--heading);
   font-family: var(--font-display);
   font-weight: var(--w-display);
   text-wrap: balance;
@@ -104,15 +105,20 @@ svg {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--accent-soft);
+  color: var(--heading);
 }
 
-/* The one accent phrase a headline may carry: same upright serif as the headline, in the accent. */
+/* The one accent phrase a headline may carry: same upright serif as the headline, in the heading
+   navy, underlined in the accent. */
 .accent-phrase {
   font-family: var(--font-serif);
   font-style: normal;
-  color: var(--accent-text);
+  color: var(--heading);
+  text-decoration: underline var(--accent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: none;
 }
 /* Hindi: the headline is Mukta, so the phrase keeps its own italic serif. */
 :lang(hi) .accent-phrase {

@@ -297,7 +297,7 @@
     animation-timeline: view();
   }
   [data-motion='on'] .lit::selection {
-    -webkit-text-fill-color: var(--on-accent);
+    -webkit-text-fill-color: var(--heading);
   }
   /* Progress runs from the line entering at the bottom (0%) to leaving at the top (100%). */
   @keyframes lit {

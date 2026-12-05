@@ -8,9 +8,12 @@
     <meta name="description" data-i18n-attr="content:pv.metaDescription" />
     <link rel="canonical" href="{{site.url}}/privacy.html" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0B1F66" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#061033" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link
       rel="preload"
       as="font"
@@ -32,6 +35,7 @@
     <a class="skip" href="#main" data-i18n="skip"></a>
 
     <svg class="sprite" aria-hidden="true" focusable="false">
+      <!--logo-path-->
       <symbol id="i-arrow" viewBox="0 0 24 24">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </symbol>
@@ -61,8 +65,8 @@
     <header class="header" id="top">
       <div class="container header__in">
         <a class="wordmark" href="/">
-          <span class="wordmark__dot" aria-hidden="true"></span>
-          <span class="wordmark__text" data-i18n="brand.name"></span>
+          <!--logo-->
+          <span class="sr-only" data-i18n="brand.name"></span>
         </a>
         <div class="header__tools">
           <div class="lang js-only" role="group" data-i18n-attr="aria-label:lang.label">
