@@ -31,8 +31,12 @@ const STACKED = '(max-width: 899px), (max-aspect-ratio: 1/1)';
 const SLOW_MS = 20;
 /** At the lowest tier the scene stays unless it is truly stuck (under ~20 fps); then the poster. */
 const STUCK_MS = 50;
-/** Shaders not ready by then: some GPUs hand out a context that never draws. Show the poster. */
-const READY_MS = 3000;
+/**
+ * Start by then even if the driver hasn't reported the shaders compiled: ANGLE on Mesa (Linux,
+ * Intel) can leave KHR_parallel_shader_compile's status false forever, which left the hero empty.
+ * The first frame then compiles them; one that truly fails goes to the poster via onShaderError.
+ */
+const READY_MS = 1500;
 
 // The six states: constellation, Hire, Deploy, Pay, Comply, one point.
 const TINTS = ['--accent', '--hire', '--deploy', '--pay', '--comply', '--accent'];
@@ -395,17 +399,22 @@ export function createHero(o: HeroOptions): Hero {
     opening.to(canvas, { opacity: 1, duration: 0.4 });
   }
   let skipped = false;
-  const stuck = setTimeout(o.onFail, READY_MS);
-  signal.addEventListener('abort', () => clearTimeout(stuck));
-  void renderer.compileAsync(scene, camera).then(() => {
-    clearTimeout(stuck);
-    if (signal.aborted) return;
+  let live = false;
+  const begin = () => {
+    clearTimeout(late);
+    if (live || signal.aborted) return;
+    live = true;
     stage.classList.add('is-live');
     visible.observe(stage);
     if (skipped) opening.progress(1);
     else opening.play();
     ping();
-  });
+  };
+  // shortcut: on such a driver three.js keeps polling the status every 10 ms until destroy; patch
+  // compileAsync if that ever shows in a profile.
+  const late = setTimeout(begin, READY_MS);
+  signal.addEventListener('abort', () => clearTimeout(late));
+  void renderer.compileAsync(scene, camera).then(begin);
 
   return {
     story(progress) {

@@ -252,6 +252,29 @@ test('the stack arrives closed and opens into four pages as it scrolls in', asyn
   await expect(stack.locator('.plate[data-tint="hire"] span')).toHaveCSS('opacity', '1');
 });
 
+test('a driver that never reports its shaders ready (ANGLE on Mesa): the scene still plays', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const COMPLETION_STATUS_KHR = 0x91b1;
+    const proto = WebGL2RenderingContext.prototype;
+    const ext = proto.getExtension as (this: WebGL2RenderingContext, name: string) => unknown;
+    proto.getExtension = function (this: WebGL2RenderingContext, name: string) {
+      return name === 'KHR_parallel_shader_compile'
+        ? { COMPLETION_STATUS_KHR }
+        : ext.call(this, name);
+    } as typeof proto.getExtension;
+    const get = proto.getProgramParameter;
+    proto.getProgramParameter = function (p, name) {
+      return name === COMPLETION_STATUS_KHR ? false : get.call(this, p, name);
+    };
+  });
+  await page.goto(STORY);
+  await expect(page.locator('.hero__gl canvas')).toHaveCSS('opacity', '1', { timeout: 8000 });
+  await expect(page.locator('html')).toHaveClass(/has-story/);
+  await expect(page.locator('html')).not.toHaveClass(/poster/);
+});
+
 test('a GPU whose shaders never link: the poster, not an empty hero', async ({ page }) => {
   await page.addInitScript(() => {
     const get = WebGL2RenderingContext.prototype.getProgramParameter;
