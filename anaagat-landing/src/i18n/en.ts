@@ -196,9 +196,6 @@ export const en = {
   'contact.maps': 'Open in Google Maps',
 
   'rail.label': 'Steps',
-  'motion.label': 'Motion',
-  'motion.on': 'On',
-  'motion.off': 'Off',
   'footer.label': 'Footer',
   'footer.explore': 'Explore',
   'footer.company': 'Company',

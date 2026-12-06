@@ -19,11 +19,11 @@ function t(key: string): string {
 // Runs before first paint, so nothing flashes or shifts later:
 // - theme (saved choice, else the system setting) and saved language
 // - "js": shows controls that need JavaScript
-// - data-motion: the saved Motion toggle, else the system's reduced-motion setting
+// - data-motion: always "on" (the owner wants the living hero for every visitor)
 // - "intro": first visit this session, so the hero plays its opening
 // - "has-story": the hero will pin and play the scroll story (home page, motion on, WebGL2 there)
 // If the app script never arrives, intro and story are dropped after 4s and the plain page shows.
-const BOOT = `<script>(function(){var d=document.documentElement,c=d.classList,n=navigator.connection,t,l,m,v;try{t=localStorage.getItem("theme");l=localStorage.getItem("lang");m=localStorage.getItem("motion");v=sessionStorage.getItem("seen")}catch(e){}if(/[?&]lang=hi/.test(location.search))l="hi";if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;c.add("js");if(l==="hi")d.lang="hi";if(m!=="on"&&m!=="off")m=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on";d.dataset.motion=m;if(m==="on"&&d.dataset.page==="home"){if(!v)c.add("intro");if(window.WebGL2RenderingContext&&!/[?&]tier=none/.test(location.search)&&!(n&&n.saveData&&/2g/.test(n.effectiveType)))c.add("has-story");setTimeout(function(){if(!("ready" in d.dataset))c.remove("intro","has-story")},4000)}})()</script>`;
+const BOOT = `<script>(function(){var d=document.documentElement,c=d.classList,n=navigator.connection,t,l,v;try{t=localStorage.getItem("theme");l=localStorage.getItem("lang");v=sessionStorage.getItem("seen")}catch(e){}if(/[?&]lang=hi/.test(location.search))l="hi";if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;c.add("js");if(l==="hi")d.lang="hi";d.dataset.motion="on";if(d.dataset.page==="home"){if(!v)c.add("intro");if(window.WebGL2RenderingContext&&!/[?&]tier=none/.test(location.search)&&!(n&&n.saveData&&/2g/.test(n.effectiveType)))c.add("has-story");setTimeout(function(){if(!("ready" in d.dataset))c.remove("intro","has-story")},4000)}})()</script>`;
 
 // The header logo: one path in the sprite, drawn wherever <!--logo--> stands. "slice" anchored left
 // lets CSS narrow the box to show only the A on small screens.

@@ -111,6 +111,7 @@ html:not(.has-story) .hero__point,
 }
 .hero h1 {
   max-width: 9.5em;
+  font-size: clamp(2.75rem, min(calc(6.2vw + 0.5rem), 11svh), 6.5rem);
   margin-top: 16px;
 }
 .hero h1 .accent-phrase {
@@ -147,6 +148,12 @@ html:not(.has-story) .hero__point,
   width: 1px;
   height: 28px;
   background: linear-gradient(var(--text-2), transparent);
+}
+/* Too short to fit it under the buttons: the rail and the nav already lead on. */
+@media (max-height: 700px) {
+  .scroll-hint {
+    display: none;
+  }
 }
 
 /* How it works: the four chapters, stacked. The scroll story later reuses this same markup. */

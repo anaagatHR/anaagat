@@ -188,9 +188,6 @@ export const hi: Dict = {
   'contact.maps': 'Google Maps में खोलें',
 
   'rail.label': 'चरण',
-  'motion.label': 'मोशन',
-  'motion.on': 'चालू',
-  'motion.off': 'बंद',
   'footer.label': 'फ़ुटर',
   'footer.explore': 'देखें',
   'footer.company': 'कंपनी',

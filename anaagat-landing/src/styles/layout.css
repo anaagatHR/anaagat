@@ -284,18 +284,6 @@
   margin-top: 12px;
   font-size: 0.875rem;
 }
-.motion-toggle {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  cursor: pointer;
-}
-.motion-toggle:hover {
-  background: var(--surface);
-  color: var(--text);
-}
 @media (min-width: 768px) {
   .footer__cols {
     grid-template-columns: 1fr auto;

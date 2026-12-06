@@ -156,41 +156,15 @@ test('phone: the copy sits in a card under the shape, nothing overflows', async 
   }
 });
 
-test('reduced motion: nothing pins and nothing moves', async ({ page }) => {
+test('reduced motion set on the system: the living hero still plays', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.addInitScript(() => localStorage.setItem('motion', 'off')); // an old saved "off"
+  await page.goto(STORY);
   const html = page.locator('html');
-  await expect(html).toHaveAttribute('data-motion', 'off');
-  await expect(html).not.toHaveClass(/has-story|intro|lenis/);
-  await expect(page.locator('.hero__gl canvas')).toHaveCount(0);
-  await expect(page.locator('.hero__poster')).toBeVisible();
-  // Chapters are plain stacked sections with their figures; the marquee is a static wrapped list.
-  await expect(page.locator('.chapter .fig').first()).toBeVisible();
-  await expect(page.locator('.rail')).toBeHidden();
-  await expect(page.locator('.marquee > li')).toHaveCount(8);
-
-  // Scroll through the whole page: no CSS or Web Animations run, and nothing is transformed.
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < height; y += 700) {
-    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y);
-    await page.waitForTimeout(250);
-    const moving = await page.evaluate(() => {
-      const running = document.getAnimations().filter((a) => a.playState === 'running').length;
-      const moved = [...document.querySelectorAll<HTMLElement>('main *, .header')].filter((el) => {
-        if (el.closest('.stack')) return false; // the plates' fixed 3D pose is not movement
-        // Scroll effects and reveals all work through "transform"; at rest it must be none or identity.
-        const { transform } = getComputedStyle(el);
-        return transform !== 'none' && transform !== 'matrix(1, 0, 0, 1, 0, 0)';
-      });
-      return { running, moved: moved.map((el) => el.className) };
-    });
-    expect(moving).toEqual({ running: 0, moved: [] });
-  }
-  // The pages stay open: nothing scrubs the stack closed.
-  expect(
-    await page.locator('.stack').evaluate((el) => getComputedStyle(el).getPropertyValue('--k')),
-  ).toBe('1.3');
+  await expect(html).toHaveAttribute('data-motion', 'on');
+  await expect(html).toHaveClass(/has-story/);
+  await expect(page.locator('.hero__gl canvas')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.marquee > li')).toHaveCount(32);
 });
 
 test('services: one row is open, the rows advance by themselves, and a choice stops that', async ({
@@ -245,11 +219,10 @@ test('industries: each column has a line icon, and with motion on the icons move
     await expect(page.locator(part).first()).not.toHaveCSS('animation-name', 'none');
   }
 
-  // Motion off: the same drawings, still.
+  // Motion is on for everyone: the system's reduced-motion setting doesn't stop them.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
-  await expect(page.locator('.ind__icon .ani')).toHaveCount(4);
-  await expect(page.locator('.ani__wheel').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.ani__wheel').first()).not.toHaveCSS('animation-name', 'none');
 });
 
 test('services on a phone: rows open on a tap, with no live canvas', async ({ page }) => {
@@ -279,38 +252,19 @@ test('the stack arrives closed and opens into four pages as it scrolls in', asyn
   await expect(stack.locator('.plate[data-tint="hire"] span')).toHaveCSS('opacity', '1');
 });
 
-test('motion toggle: switches live, keeps what was typed, and is remembered', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('seen', '1'));
+test('a GPU whose shaders never link: the poster, not an empty hero', async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = WebGL2RenderingContext.prototype.getProgramParameter;
+    WebGL2RenderingContext.prototype.getProgramParameter = function (p, name) {
+      return name === this.LINK_STATUS ? false : get.call(this, p, name);
+    };
+  });
   await page.goto(STORY);
   const html = page.locator('html');
-  const toggle = page.locator('#motion-toggle');
-  await expect(html).toHaveClass(/has-story/);
-  await expect(toggle).toHaveText('Motion: On');
-  await page.locator('[name="services"][value="payroll"]').check();
-  await page.locator('#f-headcount').selectOption('26–100');
-
-  await toggle.click();
-  await expect(html).toHaveAttribute('data-motion', 'off');
-  await expect(html).not.toHaveClass(/has-story|lenis/);
-  await expect(toggle).toHaveText('Motion: Off');
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('.hero__gl canvas')).toHaveCount(0);
-  await expect(page.locator('.marquee > li')).toHaveCount(8);
-  await expect(page.locator('[name="services"][value="payroll"]')).toBeChecked();
-  await expect(page.locator('#f-headcount')).toHaveValue('26–100');
-
-  await page.reload();
-  await expect(html).toHaveAttribute('data-motion', 'off');
+  await expect(html).toHaveClass(/poster/);
   await expect(html).not.toHaveClass(/has-story/);
-
-  await toggle.click();
-  await expect(html).toHaveAttribute('data-motion', 'on');
-  await expect(html).toHaveClass(/has-story/);
-  await expect(page.locator('.marquee > li')).toHaveCount(32);
-  // The toggle is in the footer, far from the hero: the scene is only built once it is near.
+  await expect(page.locator('.hero__poster')).toBeVisible();
   await expect(page.locator('.hero__gl canvas')).toHaveCount(0);
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(page.locator('.hero__gl canvas')).toBeAttached();
 });
 
 test('?tier=none: the poster and stacked chapters, with a clean console', async ({ page }) => {

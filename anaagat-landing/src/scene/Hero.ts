@@ -27,8 +27,12 @@ const CAM_Z = 8; // poster.svg.ts draws the still through this same camera
 const VIEW_H = 2 * CAM_Z * Math.tan((FOV * Math.PI) / 360);
 /** Stacked layout (shape above, copy in a card below). The same query is in sections.css. */
 const STACKED = '(max-width: 899px), (max-aspect-ratio: 1/1)';
-/** Median frame time above this drops a tier. */
-const SLOW_MS = 28;
+/** Median frame time above this (under ~50 fps) drops a tier, to get back to 60. */
+const SLOW_MS = 20;
+/** At the lowest tier the scene stays unless it is truly stuck (under ~20 fps); then the poster. */
+const STUCK_MS = 50;
+/** Shaders not ready by then: some GPUs hand out a context that never draws. Show the poster. */
+const READY_MS = 3000;
 
 // The six states: constellation, Hire, Deploy, Pay, Comply, one point.
 const TINTS = ['--accent', '--hire', '--deploy', '--pay', '--comply', '--accent'];
@@ -89,6 +93,12 @@ export function createHero(o: HeroOptions): Hero {
   });
   if (!context) throw new Error('Hero: WebGL2 is not available');
   const renderer = new WebGLRenderer({ canvas, context });
+  // A shader that won't link draws nothing: fall back rather than leave an empty hero.
+  // Deferred, as onFail tears this scene down and three.js is mid-render here.
+  renderer.debug.onShaderError = (gl, program) => {
+    console.warn('Hero: shader failed', gl.getProgramInfoLog(program));
+    setTimeout(o.onFail);
+  };
   o.holder.append(canvas);
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
@@ -289,7 +299,9 @@ export function createHero(o: HeroOptions): Hero {
     samples.length = 0;
     window.__hero = { tier: tierName, median };
     if (median <= SLOW_MS || o.forced) return void (measuring = false);
-    tierName = lower(tierName);
+    const next = lower(tierName);
+    if (next === 'none' && median <= STUCK_MS) return void (measuring = false);
+    tierName = next;
     if (tierName === 'none') return o.onFail();
     tier = TIERS[tierName];
     resize();
@@ -383,7 +395,10 @@ export function createHero(o: HeroOptions): Hero {
     opening.to(canvas, { opacity: 1, duration: 0.4 });
   }
   let skipped = false;
+  const stuck = setTimeout(o.onFail, READY_MS);
+  signal.addEventListener('abort', () => clearTimeout(stuck));
   void renderer.compileAsync(scene, camera).then(() => {
+    clearTimeout(stuck);
     if (signal.aborted) return;
     stage.classList.add('is-live');
     visible.observe(stage);

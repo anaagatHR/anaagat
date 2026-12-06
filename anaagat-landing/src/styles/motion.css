@@ -315,28 +315,7 @@
   }
 }
 
-/* Motion off: the footer toggle, or the system's reduced-motion setting (the boot script maps both
-   to data-motion). Nothing moves; state changes are instant. */
-[data-motion='off'] {
-  scroll-behavior: auto;
-}
-[data-motion='off'] *,
-[data-motion='off'] *::before,
-[data-motion='off'] *::after {
-  /* 0s, not a token 0.01ms: with any duration at all, every style change still starts a transition. */
-  transition-duration: 0s !important;
-  transition-delay: 0s !important; /* a delayed change is still a change that happens later */
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-}
-[data-motion='off'] .cards .card:hover {
-  translate: none;
-}
-[data-motion='off'] .btn:active,
-[data-motion='off'] .btn--primary:hover .icon {
-  transform: none;
-}
-/* The same without JavaScript, where nothing sets data-motion. */
+/* Without JavaScript nothing sets data-motion: honour the system's reduced-motion setting. */
 @media (prefers-reduced-motion: reduce) {
   html:not(.js) {
     scroll-behavior: auto;

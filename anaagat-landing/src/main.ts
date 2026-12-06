@@ -13,7 +13,6 @@ import type { Hero } from './scene/Hero';
 import { forcedTier, loadTargets, pickTier, TIERS } from './scene/tier';
 import { initForm } from './ui/form';
 import { initLang } from './ui/lang';
-import { initMotionToggle } from './ui/motionToggle';
 import { initHeader, initNav } from './ui/nav';
 import { initOpenStatus } from './ui/openStatus';
 import { initServices } from './ui/services';
@@ -28,19 +27,14 @@ root.dataset.ready = ''; // tells the boot script's 4 s fallback that the app di
 
 let stop: (() => void) | undefined;
 
-/** (Re)starts the page in its current motion mode. Runs at boot and whenever the mode changes. */
+/** (Re)starts the page. Runs at boot, and again when the scene gives way to the poster. */
 function restart(): void {
-  // A switch changes the page's height (the story's track comes or goes), so triggers re-measure.
+  // A restart changes the page's height (the story's track goes), so triggers re-measure.
   // At boot there is nothing to re-measure: ScrollTrigger does its own first pass.
   const switching = stop !== undefined;
   stop?.();
-  stop = root.dataset.motion === 'on' ? motionOn() : motionOff();
+  stop = motionOn();
   if (switching) ScrollTrigger.refresh();
-}
-
-/** Motion off or reduced: no smooth scroll, no pinning, nothing moves. Content still fades in, briefly. */
-function motionOff(): () => void {
-  return reveals(false);
 }
 
 /** Starts everything that moves. Returns the function that stops it and puts the page back. */
@@ -184,6 +178,5 @@ initOpenStatus();
 initForm();
 initServices();
 spotlight();
-initMotionToggle(restart);
 // A saved Hindi choice loads its dictionary first, so the headline is split in the language it shows.
 void initLang().catch(console.warn).then(restart);
